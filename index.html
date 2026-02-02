@@ -1,0 +1,4136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OOP Practical Journal - Premium Edition</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Merriweather:ital,wght@0,300;0,400;0,700;1,300&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Highlight.js (Atom One Dark Theme) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+
+    <style>
+        /* --- THEME VARIABLES --- */
+        :root {
+            --bg-body: #F5F7FA;       /* Very light cool grey */
+            --bg-card: #ffffff;
+            --primary-accent: #2d3436;
+            --secondary-accent: #0984e3; /* Bright Blue */
+            --text-main: #2d3436;
+            --text-light: #636e72;
+            --border-color: #e2e8f0;
+            
+            /* Mac Window Colors */
+            --mac-red: #ff5f56;
+            --mac-yellow: #ffbd2e;
+            --mac-green: #27c93f;
+            
+            /* Output Console Colors */
+            --console-bg: #011627;    /* Deep Night Blue */
+            --console-text: #d6deeb;  /* Soft White/Blue */
+            
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+            
+            --font-serif: 'Merriweather', serif;
+            --font-sans: 'Inter', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        /* --- GLOBAL LAYOUT --- */
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            font-family: var(--font-serif);
+            line-height: 1.7;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        /* Main Container */
+        body > * {
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1, h2, h3 {
+            font-family: var(--font-sans);
+            color: var(--primary-accent);
+            text-align: center;
+            margin-top: 0;
+        }
+
+        h1 {
+            font-weight: 800;
+            font-size: 2.2rem;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(120deg, #2d3436, #0984e3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-light);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            border-left: 4px solid var(--secondary-accent);
+            padding-left: 15px;
+            text-align: left;
+            margin: 50px 0 25px 0;
+            color: var(--secondary-accent);
+        }
+
+        /* --- STUDENT INFO CARD --- */
+        .details-box {
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 0; /* Removing padding to handle inner structure */
+            box-shadow: var(--shadow-md);
+            font-family: var(--font-sans);
+            overflow: hidden;
+            margin-bottom: 40px;
+            border: 1px solid var(--border-color);
+        }
+
+        .details-header {
+            background: linear-gradient(to right, #2d3436, #4a5559);
+            color: white;
+            padding: 15px 30px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+        }
+
+        .details-content {
+            padding: 25px 30px;
+            display: grid;
+            gap: 12px;
+        }
+
+        .details-content p {
+            margin: 0;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #f1f2f6;
+            display: flex;
+            justify-content: space-between;
+            color: var(--text-main);
+        }
+        
+        .details-content strong { color: var(--secondary-accent); }
+
+        /* --- INDEX TABLE --- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 50px;
+            font-family: var(--font-sans);
+            font-size: 0.95rem;
+        }
+
+        th {
+            background-color: #f8f9fa;
+            color: var(--text-main);
+            padding: 18px 15px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid var(--border-color);
+            text-align: left;
+        }
+        
+        /* Center specific headers */
+        th:nth-child(1), th:nth-child(3), th:nth-child(4) { text-align: center; }
+
+        td {
+            padding: 14px 15px;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        /* Hover Effect for Table Rows */
+        tr:not(.unit-header):hover td {
+            background-color: #f1f9ff; /* Subtle blue tint */
+            cursor: default;
+        }
+
+        .unit-header td {
+            background-color: #dfe6e9;
+            font-weight: 800;
+            color: var(--primary-accent);
+            text-align: center;
+            letter-spacing: 1px;
+            padding: 12px;
+            font-size: 0.9rem;
+        }
+
+        /* --- PROGRAM CARD --- */
+        .program-container {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 35px;
+            margin-bottom: 50px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        /* Aim Box */
+        .aim {
+            background-color: #f0f7ff;
+            border-radius: 8px;
+            padding: 15px 20px;
+            border-left: 4px solid var(--secondary-accent);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            margin-bottom: 25px;
+            font-weight: 500;
+            line-height: 1.6;
+        }
+        
+        .program-title { /* For Unit 4 consistency */
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: var(--primary-accent);
+        }
+
+        .aim-box { /* For Unit 4 consistency */
+            background-color: #f0f7ff;
+            border-radius: 8px;
+            padding: 15px 20px;
+            border-left: 4px solid var(--secondary-accent);
+            font-family: var(--font-sans);
+            margin-bottom: 25px;
+        }
+
+        /* --- MAC TERMINAL WINDOW --- */
+        pre {
+            background: #282c34;
+            border-radius: 8px;
+            position: relative;
+            margin-top: 25px;
+            padding-top: 40px; /* Space for the dots */
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            border: 1px solid #1e2229;
+        }
+
+        /* The Window Bar Background */
+        pre::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 36px;
+            background-color: #21252b;
+            border-bottom: 1px solid #181a1f;
+            z-index: 1;
+        }
+
+        /* The Colored Circles (Red, Yellow, Green) */
+        pre::before {
+            content: "";
+            position: absolute;
+            top: 12px;
+            left: 15px;
+            z-index: 2;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--mac-red);
+            /* Creating the other two dots using box-shadow offset */
+            box-shadow: 20px 0 0 var(--mac-yellow), 
+                        40px 0 0 var(--mac-green);
+        }
+
+        pre code {
+            font-family: var(--font-mono) !important;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            padding: 10px 20px 20px 20px !important;
+            z-index: 0;
+        }
+
+        /* --- CONSOLE OUTPUT BOX --- */
+        .output-label {
+            display: inline-block;
+            font-family: var(--font-sans);
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: #ffffff;
+            background-color: var(--secondary-accent);
+            padding: 4px 12px;
+            border-radius: 4px;
+            margin-top: 25px;
+            margin-bottom: 0;
+            transform: translateY(5px); /* Visual overlapping */
+            margin-left: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .output-box {
+            background-color: var(--console-bg);
+            color: var(--console-text);
+            font-family: var(--font-mono);
+            padding: 25px;
+            border-radius: 8px;
+            margin-top: 0; /* Connected to label */
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+            border: 1px solid #0d2137;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.3);
+            position: relative;
+        }
+        
+        /* Subtle blinking cursor effect styling */
+        .output-box::after {
+            content: '_';
+            animation: blink 1s step-end infinite;
+            color: var(--secondary-accent);
+        }
+
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* --- UTILITY --- */
+        .divider {
+            border: 0;
+            height: 1px;
+            background: #e1e4e8;
+            margin: 40px 0;
+        }
+        
+        /* Back to top */
+        #backToTop {
+            display: none;
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 99;
+            border: none;
+            background-color: var(--primary-accent);
+            color: white;
+            cursor: pointer;
+            padding: 12px 16px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-family: var(--font-sans);
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+        }
+        
+        #backToTop:hover {
+            transform: translateY(-3px);
+            background-color: var(--secondary-accent);
+            box-shadow: 0 6px 16px rgba(0,0,0,0.3);
+        }
+
+        /* --- PRINT STYLES --- */
+        @media print {
+            body { background: white; color: black; padding: 0; }
+            .details-box, .program-container, table { box-shadow: none; border: 1px solid #ccc; }
+            .details-header { background: #eee; color: black; border-bottom: 1px solid #ccc; }
+            pre { background: #fff; color: black; border: 1px solid #ccc; box-shadow: none; padding-top: 10px; }
+            pre::before, pre::after { display: none; } /* Hide window UI */
+            .output-box { background: #f9f9f9; color: black; border: 1px solid #ccc; box-shadow: none; }
+            .output-box::after { display: none; }
+            .output-label { background: #ccc; color: black; }
+            #backToTop { display: none; }
+            .aim, .aim-box { background: #f0f0f0; border-left-color: #000; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <button onclick="topFunction()" id="backToTop">↑ Top</button>
+
+    <!-- TITLE PAGE -->
+    <br><br>
+    <h1>Object Oriented Programming Using C++</h1>
+    <h2>Practical Journal</h2>
+    
+    <div class="details-box">
+        <div class="details-header">Student Information</div>
+        <div class="details-content">
+            <p><strong>Name</strong> <span>Mohammed Arhan Shaikh</span></p>
+            <p><strong>Roll No</strong> <span>_________________________________________</span></p>
+            <p><strong>Class</strong> <span>B.Sc (Computer Science) - Sem II</span></p>
+            <p><strong>Subject</strong> <span>OOP using C++ (Paper 205)</span></p>
+            <p><strong>College</strong> <span>Government Science College, Valod</span></p>
+        </div>
+    </div>
+
+    <br>
+    <hr class="divider">
+    <br>
+
+    <!-- INDEX -->
+    <h3>INDEX</h3>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 10%;">Sr. No.</th>
+                <th style="width: 60%;">Title of the Program (Aim)</th>
+                <th style="width: 15%;">Date</th>
+                <th style="width: 15%;">Sign</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- UNIT 1 -->
+            <tr class="unit-header">
+                <td colspan="4">UNIT 1: INTRODUCTION TO OOP</td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">1.</td>
+                <td>Write a C++ program which will calculate area of triangle using class mechanism.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">2.</td>
+                <td>Write a C++ program which will calculate area of circle using class mechanism.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">3.</td>
+                <td>Write a C++ program which will calculate simple interest using class mechanism.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">4.</td>
+                <td>Write a C++ program which will calculate compound interest using class mechanism.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">5.</td>
+                <td>Write a C++ program which will find the solution of quadratic equation.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">6.</td>
+                <td>Write a C++ program to demonstrate access specifiers (private and public) using a Student class.
+                </td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">7.</td>
+                <td>Write a C++ program to calculate area of triangle using default constructor.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">8.</td>
+                <td>Write a C++ program to calculate compound interest using parameterized constructor.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">9.</td>
+                <td>Write a C++ program to find solution of quadratic equation using copy constructor.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">10.</td>
+                <td>Write a C++ program to demonstrate destructor to release memory.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">11.</td>
+                <td>Write a C++ program to demonstrate nested class (Class B inside Class A).</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">12.</td>
+                <td>Write a C++ program to calculate compound interest using inline function.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">13.</td>
+                <td>Write a C++ program to calculate compound interest using default arguments in constructor.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">14.</td>
+                <td>Write a C++ program to calculate simple interest using default arguments in constructor.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">15.</td>
+                <td>Write a C++ program to calculate area of triangle using member function.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">16.</td>
+                <td>Write a C++ program to calculate area of triangle using friend function.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">17.</td>
+                <td>Write a C++ program to perform all arithmetic operations using member function.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">18.</td>
+                <td>Write a C++ program to perform all arithmetic operations using friend function.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">19.</td>
+                <td>Write a C++ program which will input and display n elements of array using class.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">20.</td>
+                <td>Write a C++ program to find largest element in array using class.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">21.</td>
+                <td>Write a C++ program to find smallest element in array using class.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">22.</td>
+                <td>Write a C++ program to traverse array and count elements having value >= 50.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">23.</td>
+                <td>Write a C++ program to implement Student Information System using single object.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">24.</td>
+                <td>Write a C++ program to implement Student Information System using array of objects.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">25.</td>
+                <td>Write a C++ program to implement Bank Information System using single object.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">26.</td>
+                <td>Write a C++ program to implement Bank Information System using array of objects.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">27.</td>
+                <td>Write a C++ program to demonstrate dynamic memory allocation (new/delete).</td>
+                <td></td>
+                <td></td>
+            </tr>
+
+            <!-- UNIT 2 -->
+            <tr class="unit-header">
+                <td colspan="4">UNIT 2: INHERITANCE</td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">28.</td>
+                <td>Write a C++ program to calculate area of rectangle using single inheritance.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">29.</td>
+                <td>Write a C++ program to implement single inheritance for student exam info from personal info.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">30.</td>
+                <td>Write a C++ program to implement single inheritance for typist details from staff class.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">31.</td>
+                <td>Write a C++ program to calculate net salary using single inheritance.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">32.</td>
+                <td>Write a C++ program to demonstrate multiple inheritance (Employee Master from 3 base classes).</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">33.</td>
+                <td>Write a C++ program to demonstrate multiple inheritance with qualification info.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">34.</td>
+                <td>Write a C++ program to demonstrate multilevel inheritance (Personal -> Qualification -> Employee).
+                </td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">35.</td>
+                <td>Write a C++ program to demonstrate hierarchical inheritance (Employee -> Officer, Technical).</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">36.</td>
+                <td>Write a C++ program to demonstrate hierarchical inheritance (Student -> Arts, Medical).</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">37.</td>
+                <td>Write a C++ program to demonstrate hybrid inheritance (Student Result from Test and Sports).</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">38.</td>
+                <td>Write a C++ program to solve the diamond problem in hybrid inheritance using virtual base class.
+                </td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">39.</td>
+                <td>Write a C++ program to demonstrate the execution order of constructors in inheritance.</td>
+                <td></td>
+                <td></td>
+            </tr>
+
+            <!-- UNIT 3 -->
+            <tr class="unit-header">
+                <td colspan="4">UNIT 3: POLYMORPHISM</td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">40.</td>
+                <td>Write a C++ program to demonstrate function overloading by changing data types of arguments.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">41.</td>
+                <td>Write a C++ program to calculate area of square and rectangle using function overloading.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">42.</td>
+                <td>Write a C++ program to overload unary increment operator (++) to increment a number.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">43.</td>
+                <td>Write a C++ program to overload binary multiplication operator (*) to multiply two objects.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">44.</td>
+                <td>Write a C++ program to overload binary plus operator (+) using member function.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">45.</td>
+                <td>Write a C++ program to overload binary plus operator (+) using friend function.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">46.</td>
+                <td>Write a C++ program to demonstrate runtime polymorphism using base class pointer.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">47.</td>
+                <td>Write a C++ program to distinguish between early binding and late binding.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">48.</td>
+                <td>Write a C++ program to demonstrate virtual function with array of pointers.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">49.</td>
+                <td>Write a C++ program to demonstrate abstract class and pure virtual function.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">50.</td>
+                <td>Write a C++ program to demonstrate abstract class and dynamic binding (Employee Salary).</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">51.</td>
+                <td>Write a C++ program to demonstrate virtual destructor for memory safety.</td>
+                <td></td>
+                <td></td>
+            </tr>
+
+            <!-- UNIT 4 -->
+            <tr class="unit-header">
+                <td colspan="4">UNIT 4: TEMPLATES</td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">52.</td>
+                <td>Write a C++ program to find sum of two values (Integer, Float, Character) using function template.
+                </td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">53.</td>
+                <td>Write a C++ program to swap two values using function template.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">54.</td>
+                <td>Write a C++ program to find absolute value using function template.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">55.</td>
+                <td>Write a C++ program to demonstrate multiple template arguments.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">56.</td>
+                <td>Write a C++ program to input and display array elements using class template/function template
+                    logic.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">57.</td>
+                <td>Write a C++ program to format output (Marksheet) using I/O manipulators (setw, setprecision,
+                    setfill).</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">58.</td>
+                <td>Write a C++ program to read and write text using get(), put() and getline() functions.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">59.</td>
+                <td>Write a C++ program to demonstrate file operations (reading and writing) using ifstream and
+                    ofstream.</td>
+                <td></td>
+                <td></td>
+            </tr>
+            <tr>
+                <td style="text-align: center;">60.</td>
+                <td>Write a C++ program to store and retrieve student object information using file handling.</td>
+                <td></td>
+                <td></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div style="page-break-after: always;"></div>
+
+    <!-- UNIT 1 PROGRAMS -->
+    <h3>UNIT 1: INTRODUCTION TO OOP</h3>
+
+    <!-- P1 -->
+    <div class="program-container">
+        <div class="aim">1. Calculate Area of Triangle using Class Mechanism</div>
+        <p><strong>Aim:</strong> Write a C++ program which will calculate area of triangle using class mechanism.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+class triangle
+{
+    private:
+        float b, h, area;
+
+    public:
+        triangle()
+        {
+            b = 0; h = 0; area = 0;
+            cout&lt;&lt;endl&lt;&lt;"constructor function is called....";
+        }
+
+        void inputdata()
+        {
+            cout&lt;&lt;endl&lt;&lt;"Enter value of base b:"; cin&gt;&gt;b;
+            cout&lt;&lt;endl&lt;&lt;"Enter value of hight h:"; cin&gt;&gt;h;
+        }
+
+        void displaydata()
+        {
+            cout&lt;&lt;endl&lt;&lt;"base b = "&lt;&lt;b;
+            cout&lt;&lt;endl&lt;&lt;"hight h = "&lt;&lt;h;
+            cout&lt;&lt;endl&lt;&lt;"area = "&lt;&lt;area;
+        }
+
+        void cal_area()
+        {
+            area = 0.5 * b * h;
+        }
+};
+
+void main()
+{
+    clrscr();
+    triangle t;
+    t.inputdata();
+    t.cal_area();
+    t.displaydata();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">constructor function is called....
+Enter value of base b:10
+Enter value of hight h:10
+base b = 10
+hight h = 10
+area = 50</div>
+    </div>
+
+    <!-- P2 -->
+    <div class="program-container">
+        <div class="aim">2. Calculate Area of Circle using Class Mechanism</div>
+        <p><strong>Aim:</strong> Write a C++ program which will calculate area of circle using class mechanism.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+class circul
+{
+    private:
+        float r, area;
+
+    public:
+        circul()
+        {
+            r = 0; area = 0;
+            cout&lt;&lt;endl&lt;&lt;"constructor function is called....";
+        }
+
+        void inputdata()
+        {
+            cout&lt;&lt;endl&lt;&lt;"Enter value of radis r:"; cin&gt;&gt;r;
+        }
+
+        void displaydata()
+        {
+            cout&lt;&lt;endl&lt;&lt;"radis r = "&lt;&lt;r;
+            cout&lt;&lt;endl&lt;&lt;"area = "&lt;&lt;area;
+        }
+
+        void cal_area()
+        {
+            area = 3.14 * r * r;
+        }
+};
+
+void main()
+{
+    clrscr();
+    circul c;
+    c.inputdata();
+    c.cal_area();
+    c.displaydata();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">constructor function is called....
+Enter value of radis r:10
+radis r = 10
+area = 314</div>
+    </div>
+
+    <!-- P3 -->
+    <div class="program-container">
+        <div class="aim">3. Calculate Simple Interest using Class Mechanism</div>
+        <p><strong>Aim:</strong> Write a C++ program which will calculate simple interest using class mechanism.
+            Formula: si=(p*r*n)/100.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;conio.h&gt;
+#include&lt;iostream.h&gt;
+
+class simple_int
+{
+    private:
+        float p, r, n, si;
+
+    public:
+        simple_int()
+        {
+            p = 0; r = 0; n = 0; si = 0;
+            cout&lt;&lt;endl&lt;&lt;"constrouctor function is called.........";
+        }
+
+        void inputdata();
+        void displaydata();
+        void cal_int();
+};
+
+void simple_int::inputdata()
+{
+    cout&lt;&lt;endl&lt;&lt;" Enter p:"; cin&gt;&gt;p;
+    cout&lt;&lt;endl&lt;&lt;" Enter r:"; cin&gt;&gt;r;
+    cout&lt;&lt;endl&lt;&lt;" Enter n:"; cin&gt;&gt;n;
+}
+
+void simple_int::displaydata()
+{
+    cout&lt;&lt;endl&lt;&lt;" p:"&lt;&lt;p;
+    cout&lt;&lt;endl&lt;&lt;" r:"&lt;&lt;r;
+    cout&lt;&lt;endl&lt;&lt;" n:"&lt;&lt;n;
+    cout&lt;&lt;endl&lt;&lt;" si :"&lt;&lt;si;
+}
+
+void simple_int::cal_int()
+{
+    si = (p * r * n) / 100;
+}
+
+void main()
+{
+    clrscr();
+    simple_int s;
+    s.inputdata();
+    s.cal_int();
+    s.displaydata();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">constrouctor function is called.........
+Enter p:100
+Enter r:20
+Enter n:2
+p:100
+r:20
+n:2
+si :40</div>
+    </div>
+
+    <!-- P4 -->
+    <div class="program-container">
+        <div class="aim">4. Calculate Compound Interest using Class Mechanism</div>
+        <p><strong>Aim:</strong> Write a C++ program which will calculate compound interest using class mechanism.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;conio.h&gt;
+#include&lt;iostream.h&gt;
+#include&lt;math.h&gt;
+
+class compound_int
+{
+    private:
+        float p, r, n, ci;
+
+    public:
+        compound_int()
+        {
+            p = 0; r = 0; n = 0; ci = 0;
+            cout&lt;&lt;endl&lt;&lt;"constructor function is called.........";
+        }
+
+        void inputdata();
+        void displaydata();
+        void inline cal_int();
+};
+
+void compound_int::inputdata()
+{
+    cout&lt;&lt;endl&lt;&lt;" Enter p:"; cin&gt;&gt;p;
+    cout&lt;&lt;endl&lt;&lt;" Enter r:"; cin&gt;&gt;r;
+    cout&lt;&lt;endl&lt;&lt;" Enter n:"; cin&gt;&gt;n;
+}
+
+void compound_int::displaydata()
+{
+    cout&lt;&lt;endl&lt;&lt;" p:"&lt;&lt;p;
+    cout&lt;&lt;endl&lt;&lt;" r:"&lt;&lt;r;
+    cout&lt;&lt;endl&lt;&lt;" n:"&lt;&lt;n;
+    cout&lt;&lt;endl&lt;&lt;" ci :"&lt;&lt;ci;
+}
+
+void compound_int::cal_int()
+{
+    ci = p * pow((1.0 + r/100.0), n) - p;
+}
+
+void main()
+{
+    clrscr();
+    compound_int spi;
+    spi.inputdata();
+    spi.cal_int();
+    spi.displaydata();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">constructor function is called.........
+Enter p:100
+Enter r:20
+Enter n:2
+p:100
+r:20
+n:2
+ci :44</div>
+    </div>
+
+    <!-- P5 -->
+    <div class="program-container">
+        <div class="aim">5. Find Solution of Quadratic Equation using Class Mechanism</div>
+        <p><strong>Aim:</strong> Write a C++ program which will find the solution of quadratic equation.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+#include&lt;math.h&gt;
+
+class quadratic
+{
+    private:
+        float a, b, c, delta, root1, root2, x, y;
+
+    public:
+        quadratic()
+        {
+            a=0; b=0; c=0; delta=0;
+            root1=0; root2=0; x=0; y=0;
+            cout&lt;&lt;endl&lt;&lt;"constructor function is called.........";
+        }
+
+        void inputdata();
+        void displaydata();
+        void findroot();
+};
+
+void quadratic::inputdata()
+{
+    cout&lt;&lt;endl&lt;&lt;"Enter a:"; cin&gt;&gt;a;
+    cout&lt;&lt;endl&lt;&lt;"Enter b:"; cin&gt;&gt;b;
+    cout&lt;&lt;endl&lt;&lt;"Enter c:"; cin&gt;&gt;c;
+}
+
+void quadratic::displaydata()
+{
+    delta = b*b - 4*a*c;
+    cout&lt;&lt;endl&lt;&lt;"a:"&lt;&lt;a&lt;&lt;" b:"&lt;&lt;b&lt;&lt;" c:"&lt;&lt;c;
+    cout&lt;&lt;endl&lt;&lt;"delta:"&lt;&lt;delta;
+}
+
+void quadratic::findroot()
+{
+    if (delta == 0)
+    {
+        root1 = root2 = -b/(2.0*a);
+        cout&lt;&lt;endl&lt;&lt;"root1=root2:"&lt;&lt;root1;
+    }
+    else if (delta > 0)
+    {
+        root1 = -b + sqrt(delta)/(2.0*a);
+        root2 = -b - sqrt(delta)/(2.0*a);
+        cout&lt;&lt;endl&lt;&lt;"root1:"&lt;&lt;root1;
+        cout&lt;&lt;endl&lt;&lt;"root2:"&lt;&lt;root2;
+    }
+    else
+    {
+        x = -b/(2.0*a);
+        y = sqrt(-delta)/(2.0*a);
+        cout&lt;&lt;endl&lt;&lt;"complex root :"&lt;&lt;x&lt;&lt;"+i"&lt;&lt;y;
+    }
+}
+
+void main()
+{
+    clrscr();
+    quadratic q;
+    q.inputdata();
+    q.displaydata();
+    q.findroot();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">constructor function is called.........
+Enter a:1
+Enter b:4
+Enter c:1
+a:1 b:4 c:1
+delta:12
+root1:-2.267949
+root2:-5.732051</div>
+    </div>
+
+    <!-- P6 -->
+    <div class="program-container">
+        <div class="aim">6. Demonstrate Access Specifiers using Student Class</div>
+        <p><strong>Aim:</strong> Write a C++ program to demonstrate access specifiers (private and public) using a
+            Student class.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+#include&lt;string.h&gt;
+
+class student
+{
+    private:
+        int rno;
+        char name[25];
+
+    public:
+        void input_data()
+        {
+            cout&lt;&lt;endl&lt;&lt;"Enter Roll Number: "; cin&gt;&gt;rno;
+            cin.ignore(80,'\n');
+            cout&lt;&lt;endl&lt;&lt;"Enter Name: "; cin.getline(name,25,'\n');
+        }
+
+        void display_data()
+        {
+            cout&lt;&lt;endl&lt;&lt;"Roll Number: "&lt;&lt;rno;
+            cout&lt;&lt;endl&lt;&lt;"Name: "&lt;&lt;name;
+        }
+};
+
+void main()
+{
+    clrscr();
+    student s;
+    s.input_data();
+    s.display_data();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Enter Roll Number: 101
+Enter Name: Arhan
+Roll Number: 101
+Name: Arhan</div>
+    </div>
+
+    <!-- P7 (Specific Aim: Triangle) -->
+    <div class="program-container">
+        <div class="aim">7. Calculate Area of Triangle using Default Constructor</div>
+        <p><strong>Aim:</strong> Write a C++ program to calculate area of triangle using default constructor.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+class triangle
+{
+    private:
+        float b, h;
+    public:
+        // Default Constructor sets values to 0
+        triangle()
+        {
+            b = 0; h = 0;
+            cout&lt;&lt;endl&lt;&lt;"Default constructor is called....";
+        }
+        
+        void display()
+        {
+            cout&lt;&lt;endl&lt;&lt;"b="&lt;&lt;b&lt;&lt;" h="&lt;&lt;h;
+        }
+};
+
+void main()
+{
+    clrscr();
+    triangle t;
+    t.display();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Default constructor is called....
+b=0 h=0</div>
+    </div>
+
+    <!-- P8 (Specific Aim: CI) -->
+    <div class="program-container">
+        <div class="aim">8. Calculate Compound Interest using Parameterized Constructor</div>
+        <p><strong>Aim:</strong> Write a C++ program to calculate compound interest using parameterized constructor.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;conio.h&gt;
+#include&lt;iostream.h&gt;
+
+class compound_int
+{
+    private:
+        float p, r, n;
+    public:
+        // Parameterized Constructor takes values as arguments
+        compound_int(float pp, float pr, float pn)
+        {
+            p = pp; r = pr; n = pn;
+            cout&lt;&lt;endl&lt;&lt;"Parameterized constructor is called...";
+        }
+
+        void displaydata()
+        {
+            cout&lt;&lt;endl&lt;&lt;" p:"&lt;&lt;p;
+            cout&lt;&lt;endl&lt;&lt;" r:"&lt;&lt;r;
+            cout&lt;&lt;endl&lt;&lt;" n:"&lt;&lt;n;
+        }
+};
+
+void main()
+{
+    clrscr();
+    compound_int spi(1000, 10, 2); 
+    spi.displaydata();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Parameterized constructor is called...
+p:1000
+r:10
+n:2</div>
+    </div>
+
+    <!-- P9 (Specific Aim: Quadratic) -->
+    <div class="program-container">
+        <div class="aim">9. Find Solution of Quadratic Equation using Copy Constructor</div>
+        <p><strong>Aim:</strong> Write a C++ program to find solution of quadratic equation using copy constructor.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+class quadratic
+{
+    public:
+        float a, b, c;
+
+        quadratic(float pa, float pb, float pc)
+        {
+            a = pa; b = pb; c = pc;
+        }
+
+        // Copy Constructor copies values from another object
+        quadratic(quadratic &pobj)
+        {
+            cout&lt;&lt;endl&lt;&lt;"Copy constructor is called...";
+            a = pobj.a;
+            b = pobj.b;
+            c = pobj.c;
+        }
+
+        void display()
+        {
+            cout&lt;&lt;endl&lt;&lt;"a:"&lt;&lt;a&lt;&lt;" b:"&lt;&lt;b&lt;&lt;" c:"&lt;&lt;c;
+        }
+};
+
+void main()
+{
+    clrscr();
+    quadratic q1(1, 4, 1);
+    quadratic q2(q1); // q2 is created using copy of q1
+    q2.display();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Copy constructor is called...
+a:1 b:4 c:1</div>
+    </div>
+
+    <!-- P10 -->
+    <div class="program-container">
+        <div class="aim">10. Demonstrate Destructor</div>
+        <p><strong>Aim:</strong> Write a C++ program to demonstrate destructor to release memory.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+class shape
+{
+    public:
+        shape()
+        {
+            cout&lt;&lt;endl&lt;&lt;"Constructor is called...";
+        }
+
+        ~shape()
+        {
+            cout&lt;&lt;endl&lt;&lt;"Destructor is called....";
+        }
+};
+
+void main()
+{
+    clrscr();
+    {
+        shape s; 
+    } // Object is destroyed here
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Constructor is called...
+Destructor is called....</div>
+    </div>
+
+    <!-- P11 -->
+    <div class="program-container">
+        <div class="aim">11. Demonstrate Nested Class (Class B inside Class A)</div>
+        <p><strong>Aim:</strong> Write a C++ program to demonstrate nested class (Class B inside Class A).</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+class A
+{
+    public:
+    class B
+    {
+        private:
+        int num;
+        
+        public:
+        void getdata(int n)
+        {
+            num = n;
+        }
+        
+        void putdata()
+        {
+            cout&lt;&lt;"The number is "&lt;&lt;num;
+        }
+    };
+};
+
+void main()
+{
+    clrscr();
+    cout&lt;&lt;"Nested classes in C++"&lt;&lt;endl;
+    A::B obj; 
+    obj.getdata(9);
+    obj.putdata();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Nested classes in C++
+The number is 9</div>
+    </div>
+
+    <!-- P12 (Specific Aim: CI Inline) -->
+    <div class="program-container">
+        <div class="aim">12. Calculate Compound Interest using Inline Function</div>
+        <p><strong>Aim:</strong> Write a C++ program to calculate compound interest using inline function.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;conio.h&gt;
+#include&lt;iostream.h&gt;
+#include&lt;math.h&gt;
+
+class compound_int
+{
+    private:
+        float p, r, n, ci;
+    public:
+        void inputdata()
+        {
+            cout&lt;&lt;endl&lt;&lt;" Enter p:"; cin&gt;&gt;p;
+            cout&lt;&lt;endl&lt;&lt;" Enter r:"; cin&gt;&gt;r;
+            cout&lt;&lt;endl&lt;&lt;" Enter n:"; cin&gt;&gt;n;
+        }
+
+        void displaydata()
+        {
+            cout&lt;&lt;endl&lt;&lt;" ci :"&lt;&lt;ci;
+        }
+
+        void inline cal_int();
+};
+
+void inline compound_int::cal_int()
+{
+    ci = p * pow((1.0 + r/100.0), n) - p;
+}
+
+void main()
+{
+    clrscr();
+    compound_int spi;
+    spi.inputdata();
+    spi.cal_int();
+    spi.displaydata();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box"> Enter p:100
+Enter r:10
+Enter n:2
+ci :21</div>
+    </div>
+
+    <!-- P13 (Specific Aim: CI Default Args) -->
+    <div class="program-container">
+        <div class="aim">13. Calculate Compound Interest using Default Arguments</div>
+        <p><strong>Aim:</strong> Write a C++ program to calculate compound interest using default arguments in a
+            constructor.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+#include&lt;math.h&gt;
+
+class compound_int {
+    float p, r, n, ci;
+    public:
+    // Default Arguments: Rate=10, Years=2
+    compound_int(float pp, float pr=10, float pn=2) {
+        p = pp; r = pr; n = pn;
+    }
+
+    void calculate() {
+        ci = p * pow((1.0 + r/100.0), n) - p;
+        cout &lt;&lt; "\nPrincipal: " &lt;&lt; p &lt;&lt; " Rate: " &lt;&lt; r &lt;&lt; " Years: " &lt;&lt; n;
+        cout &lt;&lt; "\nCompound Interest: " &lt;&lt; ci &lt;&lt; endl;
+    }
+};
+
+void main() {
+    clrscr();
+    compound_int c1(1000); // Uses default r=10, n=2
+    c1.calculate();
+    
+    compound_int c2(1000, 5, 3); // Uses provided values
+    c2.calculate();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Principal: 1000 Rate: 10 Years: 2
+Compound Interest: 210
+
+Principal: 1000 Rate: 5 Years: 3
+Compound Interest: 157.625</div>
+    </div>
+
+    <!-- P14 (NEW: SI Default Args) -->
+    <div class="program-container">
+        <div class="aim">14. Calculate Simple Interest using Default Arguments</div>
+        <p><strong>Aim:</strong> Write a C++ program to calculate simple interest using default arguments in a
+            constructor.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+class SimpleInterest {
+    float p, r, n, si;
+    public:
+    SimpleInterest(float pp, float pr=10, float pn=2) {
+        p = pp;
+        r = pr;
+        n = pn;
+    }
+
+    void calculate() {
+        si = (p * r * n) / 100;
+        cout &lt;&lt; "\nPrincipal: " &lt;&lt; p &lt;&lt; " Rate: " &lt;&lt; r &lt;&lt; " Years: " &lt;&lt; n;
+        cout &lt;&lt; "\nSimple Interest: " &lt;&lt; si;
+    }
+};
+
+void main() {
+    clrscr();
+    SimpleInterest s1(1000); 
+    s1.calculate();
+
+    SimpleInterest s2(2000, 5, 3);
+    s2.calculate();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Principal: 1000 Rate: 10 Years: 2
+Simple Interest: 200
+Principal: 2000 Rate: 5 Years: 3
+Simple Interest: 300</div>
+    </div>
+
+    <!-- P15 (NEW: Area Member Function) -->
+    <div class="program-container">
+        <div class="aim">15. Calculate Area of Triangle using Member Function</div>
+        <p><strong>Aim:</strong> Write a C++ program to calculate area of triangle using member function.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+class Triangle {
+    float b, h;
+    public:
+    void input(float base, float height) {
+        b = base; h = height;
+    }
+
+    void calculate_area() {
+        float area = 0.5 * b * h;
+        cout &lt;&lt; "\nBase: " &lt;&lt; b &lt;&lt; " Height: " &lt;&lt; h;
+        cout &lt;&lt; "\nArea (Member Function): " &lt;&lt; area;
+    }
+};
+
+void main() {
+    clrscr();
+    Triangle t;
+    t.input(10, 20);
+    t.calculate_area();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Base: 10 Height: 20
+Area (Member Function): 100</div>
+    </div>
+
+    <!-- P16 (Area Friend Function) -->
+    <div class="program-container">
+        <div class="aim">16. Calculate Area of Triangle using Friend Function</div>
+        <p><strong>Aim:</strong> Write a C++ program to calculate area of triangle using friend function.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+class mytriangle
+{
+    private:
+        int b, h;
+        float area;
+
+    public:
+        mytriangle() { b = 10; h = 5; }
+
+        friend void display_data(mytriangle pmt);
+        
+        void cal_area() { area = 0.5 * b * h; }
+};
+
+void display_data(mytriangle pmt)
+{
+    cout&lt;&lt;endl&lt;&lt;"b = "&lt;&lt;pmt.b&lt;&lt;" h = "&lt;&lt;pmt.h;
+    cout&lt;&lt;endl&lt;&lt;" area = "&lt;&lt;pmt.area;
+}
+
+void main()
+{
+    clrscr();
+    mytriangle mt;
+    mt.cal_area();
+    display_data(mt);
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">b = 10 h = 5
+area = 25</div>
+    </div>
+
+    <!-- P17 (NEW: Arithmetic Member) -->
+    <div class="program-container">
+        <div class="aim">17. Perform All Arithmetic Operations using Member Function</div>
+        <p><strong>Aim:</strong> Write a C++ program to perform all arithmetic operations (+, -, *, /) using member
+            function.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+class Calculator {
+    float n1, n2;
+    public:
+    void get_data() {
+        cout &lt;&lt; "Enter two numbers: ";
+        cin &gt;&gt; n1 &gt;&gt; n2;
+    }
+
+    void perform_ops() {
+        cout &lt;&lt; "\nAddition: " &lt;&lt; (n1 + n2);
+        cout &lt;&lt; "\nSubtraction: " &lt;&lt; (n1 - n2);
+        cout &lt;&lt; "\nMultiplication: " &lt;&lt; (n1 * n2);
+        if(n2 != 0) cout &lt;&lt; "\nDivision: " &lt;&lt; (n1 / n2);
+    }
+};
+
+void main() {
+    clrscr();
+    Calculator c;
+    c.get_data();
+    c.perform_ops();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Enter two numbers: 10 5
+Addition: 15
+Subtraction: 5
+Multiplication: 50
+Division: 2</div>
+    </div>
+
+    <!-- P18 (NEW: Arithmetic Friend) -->
+    <div class="program-container">
+        <div class="aim">18. Perform All Arithmetic Operations using Friend Function</div>
+        <p><strong>Aim:</strong> Write a C++ program to perform all arithmetic operations (+, -, *, /) using friend
+            function.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+class Calculator {
+    float n1, n2;
+    public:
+    void get_data() {
+        cout &lt;&lt; "Enter two numbers: "; cin &gt;&gt; n1 &gt;&gt; n2;
+    }
+    friend void show_ops(Calculator c);
+};
+
+void show_ops(Calculator c) {
+    cout &lt;&lt; "\nAddition: " &lt;&lt; (c.n1 + c.n2);
+    cout &lt;&lt; "\nSubtraction: " &lt;&lt; (c.n1 - c.n2);
+    cout &lt;&lt; "\nMultiplication: " &lt;&lt; (c.n1 * c.n2);
+    if(c.n2 != 0) cout &lt;&lt; "\nDivision: " &lt;&lt; (c.n1 / c.n2);
+}
+
+void main() {
+    clrscr();
+    Calculator c;
+    c.get_data();
+    show_ops(c);
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Enter two numbers: 20 4
+Addition: 24
+Subtraction: 16
+Multiplication: 80
+Division: 5</div>
+    </div>
+
+    <!-- P19 (Array Input) -->
+    <div class="program-container">
+        <div class="aim">19. Input and Display N Elements of Array using Class</div>
+        <p><strong>Aim:</strong> Write a C++ program which will input and display n elements of array using class.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+class myarray
+{
+    private:
+        int n;
+        int a[10]; 
+
+    public:
+        void set_n(int pn) { n = pn; }
+
+        void input_data()
+        {
+            cout&lt;&lt;endl&lt;&lt;"Enter elements:"&lt;&lt;endl;
+            for(int i=0; i&lt;n; i++)
+            {
+                cout&lt;&lt;endl&lt;&lt;"Enter a["&lt;&lt;i&lt;&lt;"] = ";
+                cin&gt;&gt;a[i];
+            }
+        }
+
+        void display_data()
+        {
+            cout&lt;&lt;endl&lt;&lt;"Array elements are .."&lt;&lt;endl;
+            for(int i=0; i&lt;n; i++)
+            {
+                cout&lt;&lt;endl&lt;&lt;"a ["&lt;&lt;i&lt;&lt;"] ="&lt;&lt;a[i];
+            }
+        }
+};
+
+void main()
+{
+    int n;
+    clrscr();
+    cout&lt;&lt;endl&lt;&lt;" Enter total elements: "; cin&gt;&gt;n;
+
+    myarray ma;
+    ma.set_n(n);
+    ma.input_data();
+    ma.display_data();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box"> Enter total elements: 2
+Enter elements:
+Enter a[0] = 5
+Enter a[1] = 10
+Array elements are ..
+a [0] =5
+a [1] =10</div>
+    </div>
+
+    <!-- P20 (Largest) -->
+    <div class="program-container">
+        <div class="aim">20. Find Largest Element in Array using Class</div>
+        <p><strong>Aim:</strong> Write a C++ program to find largest element with its position in an array using class.
+        </p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+class myarray
+{
+    private:
+        int n, a[10];
+
+    public:
+        myarray(int pn) { n = pn; }
+
+        void input_data() {
+            cout&lt;&lt;endl&lt;&lt;"Enter elements :"&lt;&lt;endl;
+            for(int i=0; i&lt;n; i++) {
+                cout&lt;&lt;endl&lt;&lt;"Enter a["&lt;&lt;i&lt;&lt;"] = "; cin&gt;&gt;a[i];
+            }
+        }
+
+        void largest() {
+            int large_ele = a[0];
+            int pos = 0;
+            for (int i=1;i&lt;n;i++) {
+                if (a[i] > large_ele) {
+                    large_ele = a[i];
+                    pos = i;
+                }
+            }
+            cout&lt;&lt;endl&lt;&lt;"Largest element is "&lt;&lt;large_ele;
+            cout&lt;&lt;endl&lt;&lt;" position is "&lt;&lt;pos;
+        }
+};
+
+void main()
+{
+    int n;
+    clrscr();
+    cout&lt;&lt;endl&lt;&lt;" Enter total elements: "; cin&gt;&gt;n;
+    myarray ma(n);
+    ma.input_data();
+    ma.largest();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box"> Enter total elements: 3
+Enter elements :
+Enter a[0] = 12
+Enter a[1] = 56
+Enter a[2] = 34
+Largest element is 56
+position is 1</div>
+    </div>
+
+    <!-- P21 (Smallest) -->
+    <div class="program-container">
+        <div class="aim">21. Find Smallest Element in Array using Class</div>
+        <p><strong>Aim:</strong> Write a C++ program to find smallest element with its position in an array using class.
+        </p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+class myarray
+{
+    private:
+        int n, a[10];
+
+    public:
+        myarray(int pn) { n = pn; }
+
+        void input_data() {
+            cout&lt;&lt;endl&lt;&lt;"Enter elements :"&lt;&lt;endl;
+            for(int i=0; i&lt;n; i++) {
+                cout&lt;&lt;endl&lt;&lt;"Enter a["&lt;&lt;i&lt;&lt;"] = "; cin&gt;&gt;a[i];
+            }
+        }
+
+        void smallest() {
+            int small_ele = a[0];
+            int pos = 0;
+            for (int i=1;i&lt;n;i++) {
+                if (a[i] < small_ele) {
+                    small_ele = a[i];
+                    pos = i;
+                }
+            }
+            cout&lt;&lt;endl&lt;&lt;"smallest element is "&lt;&lt;small_ele;
+            cout&lt;&lt;endl&lt;&lt;" position is "&lt;&lt;pos;
+        }
+};
+
+void main()
+{
+    int n;
+    clrscr();
+    cout&lt;&lt;endl&lt;&lt;" Enter total elements:"; cin&gt;&gt;n;
+    myarray ma(n);
+    ma.input_data();
+    ma.smallest();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box"> Enter total elements:3
+Enter elements :
+Enter a[0] = 10
+Enter a[1] = 5
+Enter a[2] = 20
+smallest element is 5
+position is 1</div>
+    </div>
+
+    <!-- P22 (Traversing) -->
+    <div class="program-container">
+        <div class="aim">22. Traverse Array to Count Elements >= 50</div>
+        <p><strong>Aim:</strong> Write a C++ program to traverse array and count elements having value >= 50.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+class myarray
+{
+    private:
+        int n, a[10];
+
+    public:
+        myarray(int pn) { n = pn; }
+
+        void input_data() {
+            for(int i=0; i&lt;n; i++) {
+                cout&lt;&lt;endl&lt;&lt;"Enter a["&lt;&lt;i&lt;&lt;"] = "; cin&gt;&gt;a[i];
+            }
+        }
+
+        void occurance() {
+            int count = 0;
+            for(int i=0; i&lt;n; i++) {
+                if (a[i] >= 50)
+                    count++;
+            }
+            cout&lt;&lt;endl&lt;&lt;"Elements having value >= 50 are: "&lt;&lt;count;
+        }
+};
+
+void main()
+{
+    int n;
+    clrscr();
+    cout&lt;&lt;endl&lt;&lt;" Enter total elements:"; cin&gt;&gt;n;
+    myarray ma(n);
+    ma.input_data();
+    ma.occurance();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box"> Enter total elements:3
+Enter a[0] = 45
+Enter a[1] = 60
+Enter a[2] = 50
+Elements having value >= 50 are: 2</div>
+    </div>
+
+    <!-- P23 (NEW: Student Single Object) -->
+    <div class="program-container">
+        <div class="aim">23. Student Information System using Single Object</div>
+        <p><strong>Aim:</strong> Write a C++ program to implement Student Information System using single object.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+#include&lt;string.h&gt;
+
+class Student {
+    int rno;
+    char name[20];
+    float per;
+    public:
+    void input() {
+        cout &lt;&lt; "\nEnter Roll No: "; cin &gt;&gt; rno;
+        cout &lt;&lt; "Enter Name: "; cin &gt;&gt; name;
+        cout &lt;&lt; "Enter Percentage: "; cin &gt;&gt; per;
+    }
+    void display() {
+        cout &lt;&lt; "\n--- Student Details ---";
+        cout &lt;&lt; "\nRoll No: " &lt;&lt; rno;
+        cout &lt;&lt; "\nName: " &lt;&lt; name;
+        cout &lt;&lt; "\nPercentage: " &lt;&lt; per &lt;&lt; "%";
+    }
+};
+
+void main() {
+    clrscr();
+    Student s; 
+    s.input();
+    s.display();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Enter Roll No: 1
+Enter Name: Arhan
+Enter Percentage: 85.5
+
+--- Student Details ---
+Roll No: 1
+Name: Arhan
+Percentage: 85.5%</div>
+    </div>
+
+    <!-- P24 (Student Array) -->
+    <div class="program-container">
+        <div class="aim">24. Student Information System using Array of Objects</div>
+        <p><strong>Aim:</strong> Write a C++ program to implement Student Information System using array of objects.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+#include&lt;string.h&gt;
+
+class student_info
+{
+    private:
+        int rno;
+        char name[25];
+        int sub1,sub2, sub3;
+        char result[15];
+
+    public:
+        void input_data()
+        {
+            cout&lt;&lt;endl&lt;&lt;"Enter Roll No: "; cin&gt;&gt;rno;
+            cout&lt;&lt;endl&lt;&lt;"Enter Name: "; cin&gt;&gt;name;
+            cout&lt;&lt;endl&lt;&lt;"Enter sub1, sub2, sub3: "; cin&gt;&gt;sub1&gt;&gt;sub2&gt;&gt;sub3;
+        }
+
+        void display_data()
+        {
+            cout&lt;&lt;endl&lt;&lt;"Roll No: "&lt;&lt;rno&lt;&lt;" Name: "&lt;&lt;name;
+            cout&lt;&lt;endl&lt;&lt;"Result = "&lt;&lt;result;
+        }
+
+        void cal_result()
+        {
+            float percent = (sub1 + sub2+ sub3)/ 3.0;
+            if (percent >= 70) strcpy(result, "Distinction ");
+            else if (percent >= 60) strcpy(result," First Class");
+            else if (percent >= 50) strcpy(result, "Second Class");
+            else if (percent >= 35) strcpy(result, "Pass Class");
+            else strcpy(result, "Fail");
+        }
+};
+
+void main()
+{
+    student_info sy[10];
+    int n, i;
+    clrscr();
+    cout&lt;&lt;endl&lt;&lt;"Enter Total Student N = "; cin&gt;&gt;n;
+
+    for(i=0; i&lt;n;i++) sy[i].input_data();
+    for(i=0; i&lt;n;i++) sy[i].cal_result();
+    
+    cout&lt;&lt;endl&lt;&lt;"All student's information:"&lt;&lt;endl;
+    for(i=0; i&lt;n;i++) sy[i].display_data();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Enter Total Student N = 1
+Enter Roll No: 101
+Enter Name: Arhan
+Enter sub1, sub2, sub3: 70 80 90
+All student's information:
+Roll No: 101 Name: Arhan
+Result = Distinction </div>
+    </div>
+
+    <!-- P25 (NEW: Bank Single Object) -->
+    <div class="program-container">
+        <div class="aim">25. Bank Information System using Single Object</div>
+        <p><strong>Aim:</strong> Write a C++ program to implement Bank Information System using single object.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+class Bank {
+    int acno;
+    float balance;
+    public:
+    void open_account() {
+        cout &lt;&lt; "Enter Account No: "; cin &gt;&gt; acno;
+        cout &lt;&lt; "Enter Opening Balance: "; cin &gt;&gt; balance;
+    }
+    void deposit(float amt) {
+        balance += amt;
+        cout &lt;&lt; "\nDeposited: " &lt;&lt; amt;
+    }
+    void withdraw(float amt) {
+        if(amt &lt;= balance) {
+            balance -= amt;
+            cout &lt;&lt; "\nWithdrawn: " &lt;&lt; amt;
+        } else {
+            cout &lt;&lt; "\nInsufficient Balance!";
+        }
+    }
+    void show_balance() {
+        cout &lt;&lt; "\nCurrent Balance: " &lt;&lt; balance;
+    }
+};
+
+void main() {
+    clrscr();
+    Bank b; 
+    b.open_account();
+    b.deposit(500);
+    b.show_balance();
+    b.withdraw(200);
+    b.show_balance();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Enter Account No: 101
+Enter Opening Balance: 1000
+Deposited: 500
+Current Balance: 1500
+Withdrawn: 200
+Current Balance: 1300</div>
+    </div>
+
+    <!-- P26 (Bank Array) -->
+    <div class="program-container">
+        <div class="aim">26. Bank Information System using Array of Objects</div>
+        <p><strong>Aim:</strong> Write a C++ program to implement Bank Information System using array of objects.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+#include&lt;string.h&gt;
+
+class bank_info
+{
+    private:
+        int acno;
+        char name[25];
+        int balance_amt;
+
+    public:
+        void input_data() {
+            cout&lt;&lt;endl&lt;&lt;"Enter Account No: "; cin&gt;&gt;acno;
+            cout&lt;&lt;endl&lt;&lt;"Enter Name: "; cin&gt;&gt;name;
+            cout&lt;&lt;endl&lt;&lt;"Enter Balance Amount: "; cin&gt;&gt;balance_amt;
+        }
+
+        void display_data() {
+            cout&lt;&lt;endl&lt;&lt;"Account No: "&lt;&lt;acno&lt;&lt;" Name: "&lt;&lt;name&lt;&lt;" Bal: "&lt;&lt;balance_amt;
+        }
+
+        void deposite() {
+            int amount;
+            cout&lt;&lt;endl&lt;&lt;"Enter Deposite Amount = "; cin&gt;&gt;amount;
+            balance_amt += amount;
+        }
+
+        void withdraw() {
+            int amount;
+            cout&lt;&lt;endl&lt;&lt;"Enter Withdraw Amount = "; cin&gt;&gt;amount;
+            balance_amt -= amount;
+        }
+
+        int get_acno() { return(acno); }
+};
+
+void main()
+{
+    bank_info bob[10];
+    int n, i, acno;
+    clrscr();
+    cout&lt;&lt;endl&lt;&lt;"Enter n: "; cin&gt;&gt;n;
+
+    cout&lt;&lt;endl&lt;&lt;"Enter n Elements of bank info: "&lt;&lt;endl;
+    for(i=0; i&lt;n;i++) bob[i].input_data();
+
+    cout&lt;&lt;endl&lt;&lt;"-- Deposit Transaction --";
+    cout&lt;&lt;endl&lt;&lt;"Enter acno to deposit: "; cin&gt;&gt;acno;
+    for(i=0; i&lt;n; i++) {
+        if(acno == bob[i].get_acno()) {
+            bob[i].deposite();
+            bob[i].display_data();
+        }
+    }
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Enter n: 1
+Enter n Elements of bank info:
+Enter Account No: 101
+Enter Name: Arhan
+Enter Balance Amount: 5000
+
+-- Deposit Transaction --
+Enter acno to deposit: 101
+Enter Deposite Amount = 1000
+Account No: 101 Name: Arhan Bal: 6000</div>
+    </div>
+
+    <!-- P27 (New/Delete) -->
+    <div class="program-container">
+        <div class="aim">27. Demonstrate Dynamic Memory Allocation (new/delete)</div>
+        <p><strong>Aim:</strong> Write a C++ program to demonstrate new and delete operators.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+class Base {
+    public:
+    virtual ~Base() {
+        cout &lt;&lt; "Base Destructor\n";
+    }
+};
+
+class Derived : public Base {
+    public:
+    ~Derived() {
+        cout &lt;&lt; "Derived Destructor\n";
+    }
+};
+
+void main() {
+    clrscr();
+    Base *b = new Derived;
+    delete b;
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Derived Destructor
+Base Destructor</div>
+    </div>
+
+    <div style="page-break-after: always;"></div>
+    <h3>UNIT 2: INHERITANCE</h3>
+
+    <!-- P28 (Rectangle Single Inheritance) -->
+    <div class="program-container">
+        <div class="aim">28. Calculate Area of Rectangle using Single Inheritance</div>
+        <p><strong>Aim:</strong> Write a C++ program to calculate area of rectangle using single inheritance.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+class shape
+{
+    protected:
+        int width;
+        int height;
+    public:
+        shape()
+        {
+            width = 2; height = 4;
+        }
+        ~shape()
+        {
+            cout&lt;&lt;endl&lt;&lt;"destructor is called....";
+        }
+        void setwidth(int pw)
+        {
+            width = pw;
+        }
+        void setheight (int ph)
+        {
+            height= ph;
+        }
+};
+
+class rectangle: public shape
+{
+    public:
+        float getarea()
+        {
+            return(width * height);
+        }
+};
+
+void main()
+{
+    clrscr();
+    rectangle rect;
+    rect.setwidth(5);
+    rect.setheight(7);
+    cout&lt;&lt;endl&lt;&lt;" Area = "&lt;&lt;rect.getarea();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box"> Area = 35
+destructor is called....
+destructor is called....</div>
+    </div>
+
+    <!-- P29 (Exam Single Inheritance) -->
+    <div class="program-container">
+        <div class="aim">29. Implement Single Inheritance for Student Exam Info</div>
+        <p><strong>Aim:</strong> Write a C++ program to implement single inheritance for student exam info from personal
+            info.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+#include&lt;string.h&gt;
+
+class stu_per_info
+{
+    protected:
+        int rno;
+        char name[25];
+        int sub1, sub2, sub3;
+    public:
+        stu_per_info()
+        {
+            rno = 101;
+            strcpy(name," patel s r");
+            sub1 = 55; sub2 = 66; sub3 = 77;
+        }
+        ~stu_per_info()
+        {
+            cout&lt;&lt;endl&lt;&lt;"deconstructor is called";
+        }
+        void input_data()
+        {
+            cout&lt;&lt;endl&lt;&lt;"Enter roll no: ";cin&gt;&gt;rno;
+            cin.ignore(80,'\n');
+            cout&lt;&lt;endl&lt;&lt;"Enter name : "; cin.getline(name, 25);
+            cout&lt;&lt;endl&lt;&lt;"Enter sub1: ";cin&gt;&gt;sub1;
+            cout&lt;&lt;endl&lt;&lt;"Enter sub2: ";cin&gt;&gt;sub2;
+            cout&lt;&lt;endl&lt;&lt;"Enter sub3: ";cin&gt;&gt;sub3;
+        }
+};
+
+class stu_exam_info: stu_per_info
+{
+    private:
+        float percent;
+        char result[15];
+    public:
+        stu_exam_info(): stu_per_info() {}
+        
+        void input_data()
+        {
+            stu_per_info::input_data();
+        }
+        void cal_result()
+        {
+            percent = (sub1 + sub2 +sub3)/3;
+            if (percent >= 70) strcpy (result, "Distinction");
+            else if (percent >= 60) strcpy (result, "First Class");
+            else if (percent >= 50) strcpy (result, "Second Class");
+            else if (percent >= 35) strcpy (result, "Pass Class");
+            else strcpy (result, "Fail");
+        }
+        void display_data()
+        {
+            cout&lt;&lt;endl&lt;&lt;" Percentage = "&lt;&lt;percent;
+            cout&lt;&lt;endl&lt;&lt;"Result = "&lt;&lt;result;
+        }
+};
+
+void main()
+{
+    clrscr();
+    stu_exam_info sy;
+    sy.input_data();
+    sy.cal_result();
+    sy.display_data();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Enter roll no: 1
+Enter name : Arhan
+Enter sub1: 60
+Enter sub2: 70
+Enter sub3: 80
+
+Percentage = 70
+Result = Distinction</div>
+    </div>
+
+    <!-- P30 (Typist) -->
+    <div class="program-container">
+        <div class="aim">30. Implement Single Inheritance for Typist details</div>
+        <p><strong>Aim:</strong> Write a C++ program to implement single inheritance for typist details from staff
+            class.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+#include&lt;string.h&gt;
+
+class staff
+{
+    protected:
+        int eno;
+        char name[25];
+    public:
+        staff()
+        {
+            eno = 101; strcpy(name," patel s r");
+        }
+        staff( int peno, char pname[])
+        {
+            eno = peno; strcpy(name, pname);
+        }
+        void input_data()
+        {
+            cout&lt;&lt;endl&lt;&lt;"Enter emp No :"; cin&gt;&gt;eno;
+            cin.ignore(80,'\n');
+            cout&lt;&lt;endl&lt;&lt;"Enter Name: "; cin.getline(name, 25);
+        }
+        void display_data()
+        {
+            cout&lt;&lt;endl&lt;&lt;" Employee No : "&lt;&lt;eno;
+            cout&lt;&lt;endl&lt;&lt;" Employee name: "&lt;&lt;name;
+        }
+};
+
+class typist: staff
+{
+    private:
+        int speed;
+    public:
+        typist() :staff()
+        {
+            speed = 45;
+        }
+        typist(int ps,int peno, char pname[]):staff (peno,pname)
+        {
+            speed = ps;
+        }
+        void input_data()
+        {
+            staff::input_data();
+            cout&lt;&lt;endl&lt;&lt;"Enter speed: "; cin &gt;&gt; speed;
+        }
+        void display_data()
+        {
+            staff::display_data();
+            cout&lt;&lt;endl&lt;&lt;" speed = "&lt;&lt;speed;
+        }
+};
+
+void main()
+{
+    clrscr();
+    typist gscv;
+    gscv.input_data();
+    gscv.display_data();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Enter emp No :105
+Enter Name: Raj
+Enter speed: 50
+
+Employee No : 105
+Employee name: Raj
+speed = 50</div>
+    </div>
+
+    <!-- P31 (Salary) -->
+    <div class="program-container">
+        <div class="aim">31. Calculate Net Salary using Single Inheritance</div>
+        <p><strong>Aim:</strong> Write a C++ program to calculate net salary using single inheritance (Employee Account
+            from Personal).</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+#include&lt;string.h&gt;
+
+class employee_personal
+{
+    protected:
+        int eno;
+        char name[25];
+        char designation[20];
+    public:
+        employee_personal()
+        {
+            eno = 101;
+            strcpy(name,"patel s r");
+            strcpy(designation, "clerk");
+        }
+        void input_data()
+        {
+            cout&lt;&lt;endl&lt;&lt;"Enter eno = "; cin&gt;&gt;eno;
+            cin.ignore(80,'\n');
+            cout&lt;&lt;endl&lt;&lt;"Enter Name :"; cin.getline(name, 25);
+            cout&lt;&lt;endl&lt;&lt;"Enter Designation :"; cin.getline(designation,20);
+        }
+        void display_data()
+        {
+            cout&lt;&lt;endl&lt;&lt;" Employee no: "&lt;&lt;eno;
+            cout&lt;&lt;endl&lt;&lt;" Name: "&lt;&lt;name;
+            cout&lt;&lt;endl&lt;&lt;" Designation: "&lt;&lt;designation;
+        }
+};
+
+class employee_account: employee_personal
+{
+    private:
+        int basic_pay;
+        float hra, da, pf, net_pay;
+    public:
+        employee_account(): employee_personal()
+        {
+            basic_pay = 10000;
+        }
+        void input_data()
+        {
+            employee_personal :: input_data();
+            cout&lt;&lt;endl&lt;&lt;"Enter Basic Pay: "; cin&gt;&gt;basic_pay;
+        }
+        void display_data()
+        {
+            employee_personal:: display_data();
+            cout&lt;&lt;endl&lt;&lt;" Basic Pay = "&lt;&lt;basic_pay;
+            cout&lt;&lt;endl&lt;&lt;" D A = "&lt;&lt;da;
+            cout&lt;&lt;endl&lt;&lt;" HRA = "&lt;&lt;hra;
+            cout&lt;&lt;endl&lt;&lt;" P F = "&lt;&lt;pf;
+            cout&lt;&lt;endl&lt;&lt;" Net Salary = "&lt;&lt;net_pay;
+        }
+        void cal_net_salary()
+        {
+            hra = basic_pay * 0.10;
+            da = basic_pay * 0.14;
+            pf = basic_pay * 0.10;
+            net_pay = basic_pay + da + hra - pf;
+        }
+};
+
+void main()
+{
+    clrscr();
+    employee_account bob;
+    bob.input_data();
+    bob.cal_net_salary();
+    bob.display_data();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Enter eno = 101
+Enter Name :Arhan
+Enter Designation :Dev
+Enter Basic Pay: 20000
+
+Employee no: 101
+Name: Arhan
+Designation: Dev
+Basic Pay = 20000
+D A = 2800
+HRA = 2000
+P F = 2000
+Net Salary = 22800</div>
+    </div>
+
+    <!-- P32 (Multiple Inheritance) -->
+    <div class="program-container">
+        <div class="aim">32. Demonstrate Multiple Inheritance (Employee Master)</div>
+        <p><strong>Aim:</strong> Write a C++ program to demonstrate multiple inheritance (Employee Master from Personal,
+            Account, Admin).</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+#include&lt;string.h&gt;
+
+class personal_info
+{
+    protected:
+        int emp_code;
+        char name[25];
+    public:
+        personal_info() { emp_code = 111; strcpy(name, "patel o p"); }
+        void input_data()
+        {
+            cout&lt;&lt;endl&lt;&lt;"Enter Employee Code: "; cin&gt;&gt;emp_code;
+            cout&lt;&lt;endl&lt;&lt;"Enter Name: "; cin&gt;&gt;name;
+        }
+        void display_data()
+        {
+            cout&lt;&lt;endl&lt;&lt;" Employee_Code = "&lt;&lt;emp_code;
+            cout&lt;&lt;endl&lt;&lt;" Name:"&lt;&lt;name;
+        }
+};
+
+class account_info
+{
+    protected:
+        int basic_pay;
+    public:
+        account_info() { basic_pay = 10000; }
+        void input_data()
+        {
+            cout&lt;&lt;endl&lt;&lt;"Enter basic pay = "; cin&gt;&gt;basic_pay;
+        }
+        void display_data()
+        {
+            cout&lt;&lt;endl&lt;&lt;" Basic Pay = "&lt;&lt;basic_pay;
+        }
+};
+
+class admin_info
+{
+    protected:
+        int experience;
+    public:
+        admin_info() { experience = 5; }
+        void input_data()
+        {
+            cout&lt;&lt;endl&lt;&lt;"Enter experience : "; cin&gt;&gt;experience;
+        }
+        void display_data()
+        {
+            cout&lt;&lt;endl&lt;&lt;" Experience: "&lt;&lt;experience;
+        }
+};
+
+class employee_master: personal_info, account_info, admin_info
+{
+    public:
+        employee_master() :personal_info(), account_info(), admin_info() {}
+        void input_data()
+        {
+            personal_info::input_data();
+            account_info::input_data();
+            admin_info::input_data();
+        }
+        void display_data()
+        {
+            personal_info::display_data();
+            account_info::display_data();
+            admin_info::display_data();
+        }
+};
+
+void main()
+{
+    clrscr();
+    employee_master bob;
+    bob.input_data();
+    bob.display_data();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Enter Employee Code: 1
+Enter Name: Arhan
+Enter basic pay = 15000
+Enter experience : 2
+
+Employee_Code = 1
+Name:Arhan
+Basic Pay = 15000
+Experience: 2</div>
+    </div>
+
+    <!-- P33 (Multiple Qualif) -->
+    <div class="program-container">
+        <div class="aim">33. Demonstrate Multiple Inheritance with Qualification Info</div>
+        <p><strong>Aim:</strong> Write a C++ program to demonstrate multiple inheritance (Employee Master from Personal,
+            Qualification).</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+#include&lt;string.h&gt;
+
+class personal_info
+{
+    protected:
+        int emp_code;
+        char name[25];
+        char gender[10];
+    public:
+        personal_info()
+        {
+            cout&lt;&lt;endl&lt;&lt;"default constructor is called....";
+            emp_code = 101; strcpy(name,"patel s r"); strcpy(gender,"male");
+        }
+        void input_data()
+        {
+            cout&lt;&lt;endl&lt;&lt;"Enter Employee Number: "; cin&gt;&gt;emp_code;
+            cin.ignore(80,'\n');
+            cout&lt;&lt;endl&lt;&lt;"Enter Name: "; cin.getline(name, 25);
+            cout&lt;&lt;endl&lt;&lt;"Enter Gender:"; cin.getline(gender, 20);
+        }
+        void display_data()
+        {
+            cout&lt;&lt;endl&lt;&lt;"Employee Code: "&lt;&lt;emp_code;
+            cout&lt;&lt;endl&lt;&lt;"Name: "&lt;&lt;name;
+            cout&lt;&lt;endl&lt;&lt;"Gender: "&lt;&lt;gender;
+        }
+};
+
+class qualification_info
+{
+    protected:
+        int ssc,hsc,ug,pg;
+    public:
+        qualification_info()
+        {
+            cout&lt;&lt;endl&lt;&lt;"Default constructor is called...";
+            ssc = 66; hsc = 77; ug = 88; pg = 88;
+        }
+        void input_data()
+        {
+            cout&lt;&lt;endl&lt;&lt;"Enter marks (ssc, hsc, ug, pg):";
+            cin&gt;&gt;ssc&gt;&gt;hsc&gt;&gt;ug&gt;&gt;pg;
+        }
+        void display_data()
+        {
+            cout&lt;&lt;endl&lt;&lt;"ssc: "&lt;&lt;ssc&lt;&lt;" hsc: "&lt;&lt;hsc;
+            cout&lt;&lt;endl&lt;&lt;"ug: "&lt;&lt;ug&lt;&lt;" pg: "&lt;&lt;pg;
+        }
+};
+
+class employee_master: personal_info,qualification_info
+{
+    private:
+        float basic_pay;
+    public:
+        employee_master(): personal_info(), qualification_info() {}
+        void input_data()
+        {
+            personal_info::input_data();
+            qualification_info::input_data();
+            cout&lt;&lt;endl&lt;&lt;"enter Basic Pay:"; cin&gt;&gt;basic_pay;
+        }
+        void display_data()
+        {
+            personal_info::display_data();
+            qualification_info::display_data();
+            cout&lt;&lt;endl&lt;&lt;"Basic pay = "&lt;&lt;basic_pay;
+        }
+};
+
+void main()
+{
+    clrscr();
+    employee_master gscv;
+    gscv.input_data();
+    gscv.display_data();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">default constructor is called....
+Default constructor is called...
+Enter Employee Number: 1
+Enter Name: Arhan
+Enter Gender:Male
+Enter marks (ssc, hsc, ug, pg):80 85 90 95
+enter Basic Pay:25000
+
+Employee Code: 1
+Name: Arhan
+Gender: Male
+ssc: 80 hsc: 85
+ug: 90 pg: 95
+Basic pay = 25000</div>
+    </div>
+
+    <!-- P34 (Multilevel) -->
+    <div class="program-container">
+        <div class="aim">34. Demonstrate Multilevel Inheritance</div>
+        <p><strong>Aim:</strong> Write a C++ program to demonstrate multilevel inheritance (Personal -> Qualification ->
+            Employee).</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;string.h&gt;
+#include&lt;conio.h&gt;
+
+class personal_info
+{
+    protected:
+        int emp_code;
+        char name[25];
+    public:
+        personal_info() { emp_code = 101; strcpy(name,"patel s r"); }
+        void input_data()
+        {
+            cout&lt;&lt;endl&lt;&lt;"Enter Employee Code: "; cin&gt;&gt;emp_code;
+            cin.ignore(80,'\n');
+            cout&lt;&lt;endl&lt;&lt;"Enter Name: "; cin.getline(name, 25);
+        }
+        void display_data()
+        {
+            cout&lt;&lt;endl&lt;&lt;"Employee Code: "&lt;&lt;emp_code;
+            cout&lt;&lt;endl&lt;&lt;"Name: "&lt;&lt;name;
+        }
+};
+
+class qualification_info: personal_info
+{
+    protected:
+        int ssc, hsc, experience;
+    public:
+        qualification_info(): personal_info()
+        {
+            ssc = 50; hsc = 60; experience = 5;
+        }
+        void input_data()
+        {
+            personal_info::input_data();
+            cout&lt;&lt;endl&lt;&lt;"Enter ssc marks: "; cin&gt;&gt;ssc;
+            cout&lt;&lt;endl&lt;&lt;"Enter hsc marks: "; cin&gt;&gt;hsc;
+            cout&lt;&lt;endl&lt;&lt;"Enter experience marks: "; cin&gt;&gt;experience;
+        }
+        void display_data()
+        {
+            personal_info::display_data();
+            cout&lt;&lt;endl&lt;&lt;"ssc marks: "&lt;&lt;ssc;
+            cout&lt;&lt;endl&lt;&lt;"hsc marks: "&lt;&lt;hsc;
+            cout&lt;&lt;endl&lt;&lt;"experience marks: "&lt;&lt;experience;
+        }
+};
+
+class employee_master: qualification_info
+{
+    private:
+        int basic_pay;
+    public:
+        employee_master():qualification_info()
+        {
+            basic_pay = 12000;
+        }
+        void input_data()
+        {
+            qualification_info::input_data();
+            cout&lt;&lt;endl&lt;&lt;"Enter Basic Pay :"; cin&gt;&gt;basic_pay;
+        }
+        void display_data()
+        {
+            qualification_info::display_data();
+            cout&lt;&lt;endl&lt;&lt;" Basic pay = "&lt;&lt;basic_pay;
+        }
+};
+
+void main()
+{
+    clrscr();
+    employee_master gscv;
+    gscv.input_data();
+    gscv.display_data();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Enter Employee Code: 10
+Enter Name: Arhan
+Enter ssc marks: 80
+Enter hsc marks: 82
+Enter experience marks: 2
+Enter Basic Pay :18000
+
+Employee Code: 10
+Name: Arhan
+ssc marks: 80
+hsc marks: 82
+experience marks: 2
+Basic pay = 18000</div>
+    </div>
+
+    <!-- P35 (Hierarchical 1) -->
+    <div class="program-container">
+        <div class="aim">35. Demonstrate Hierarchical Inheritance (Employee -> Officer, Technical)</div>
+        <p><strong>Aim:</strong> Write a C++ program to demonstrate hierarchical inheritance (Employee -> Officer,
+            Technical).</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+#include&lt;string.h&gt;
+
+class employee
+{
+    protected:
+        int empno;
+        char name[25];
+    public:
+        employee() { empno = 101; strcpy(name,"patel s r"); }
+        void input_data()
+        {
+            cout&lt;&lt;endl&lt;&lt;"Enter Employee No.: "; cin&gt;&gt;empno;
+            cin.ignore(80,'\n');
+            cout&lt;&lt;endl&lt;&lt;"Enter Employee Name : "; cin.getline(name,25,'\n');
+        }
+        void display_data()
+        {
+            cout&lt;&lt;endl&lt;&lt;" Employee No.: "&lt;&lt;empno;
+            cout&lt;&lt;endl&lt;&lt;" Employee Name : "&lt;&lt;name;
+        }
+};
+
+class officer: public employee
+{
+    protected:
+        char grade[15];
+        int year_of_service;
+    public:
+        void input_data()
+        {
+            employee::input_data();
+            cout&lt;&lt;endl&lt;&lt;"Enter Grade: "; cin&gt;&gt;grade;
+            cout&lt;&lt;endl&lt;&lt;"Enter year of service: "; cin&gt;&gt;year_of_service;
+        }
+        void display_data()
+        {
+            employee::display_data();
+            cout&lt;&lt;endl&lt;&lt;" Grade: "&lt;&lt;grade;
+            cout&lt;&lt;endl&lt;&lt;" year of service: "&lt;&lt;year_of_service;
+        }
+};
+
+class technical: public employee
+{
+};
+
+class mechenical: public technical
+{
+    private:
+        char degree[10];
+        int experience;
+    public:
+        void input_data()
+        {
+            technical::input_data();
+            cout&lt;&lt;endl&lt;&lt;"Enter Degree: ";cin&gt;&gt;degree;
+            cout&lt;&lt;endl&lt;&lt;"Enter Experience: ";cin&gt;&gt;experience;
+        }
+        void display_data()
+        {
+            technical::display_data();
+            cout&lt;&lt;endl&lt;&lt;" Degree: "&lt;&lt;degree;
+            cout&lt;&lt;endl&lt;&lt;" Experience: "&lt;&lt;experience;
+        }
+};
+
+void main()
+{
+    clrscr();
+    officer pande;
+    mechenical panchal;
+    
+    cout&lt;&lt;endl&lt;&lt;"--- Officer Data ---";
+    pande.input_data();
+    
+    cout&lt;&lt;endl&lt;&lt;"--- Mechanical Data ---";
+    panchal.input_data();
+    
+    cout&lt;&lt;endl&lt;&lt;"--- Display Officer ---";
+    pande.display_data();
+    
+    cout&lt;&lt;endl&lt;&lt;"--- Display Mechanical ---";
+    panchal.display_data();
+    
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">--- Officer Data ---
+Enter Employee No.: 1
+Enter Employee Name : Raj
+Enter Grade: A
+Enter year of service: 5
+
+--- Mechanical Data ---
+Enter Employee No.: 2
+Enter Employee Name : Jay
+Enter Degree: BE
+Enter Experience: 3
+
+--- Display Officer ---
+Employee No.: 1
+Employee Name : Raj
+Grade: A
+year of service: 5
+
+--- Display Mechanical ---
+Employee No.: 2
+Employee Name : Jay
+Degree: BE
+Experience: 3</div>
+    </div>
+
+    <!-- P36 (Hierarchical 2) -->
+    <div class="program-container">
+        <div class="aim">36. Demonstrate Hierarchical Inheritance (Student -> Arts, Medical)</div>
+        <p><strong>Aim:</strong> Write a C++ program to demonstrate hierarchical inheritance (Student -> Arts, Medical).
+        </p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+#include&lt;string.h&gt;
+
+class student
+{
+    protected:
+        int rno;
+        char name[25];
+    public:
+        void input_data()
+        {
+            cout&lt;&lt;endl&lt;&lt;"Enter Roll Number: ";cin&gt;&gt;rno;
+            cin.ignore(80,'\n');
+            cout&lt;&lt;endl&lt;&lt;"Enter Name: "; cin.getline(name,25,'\n');
+        }
+        void display_data()
+        {
+            cout&lt;&lt;endl&lt;&lt;"Roll Number: "&lt;&lt;rno;
+            cout&lt;&lt;endl&lt;&lt;"Name: "&lt;&lt;name;
+        }
+};
+
+class arts: private student
+{
+    private:
+        char prisubj[20],subsubj[20];
+    public:
+        void input_data()
+        {
+            cout&lt;&lt;endl&lt;&lt;"Enter arts data: ";
+            student::input_data();
+            cout&lt;&lt;endl&lt;&lt;"Enter prin subject :"; cin&gt;&gt;prisubj;
+            cout&lt;&lt;endl&lt;&lt;"Enter subsidary subject :"; cin&gt;&gt;subsubj;
+        }
+        void display_data()
+        {
+            student::display_data();
+            cout&lt;&lt;endl&lt;&lt;"prin subject:"&lt;&lt;prisubj;
+            cout&lt;&lt;endl&lt;&lt;"subsidary subject:"&lt;&lt;subsubj;
+        }
+};
+
+class medical: private student
+{
+    private:
+        char prisubj[20],subsubj[20];
+    public:
+        void input_data()
+        {
+            cout&lt;&lt;endl&lt;&lt;"Enter medical data : ";
+            student::input_data();
+            cout&lt;&lt;endl&lt;&lt;"Enter prin subject:"; cin&gt;&gt;prisubj;
+            cout&lt;&lt;endl&lt;&lt;"Enter subsidary subject:"; cin&gt;&gt;subsubj;
+        }
+        void display_data()
+        {
+            student::display_data();
+            cout&lt;&lt;endl&lt;&lt;"prin subject:"&lt;&lt;prisubj;
+            cout&lt;&lt;endl&lt;&lt;"subsidary subject:"&lt;&lt;subsubj;
+        }
+};
+
+void main()
+{
+    clrscr();
+    arts gsc;
+    medical ptc;
+    
+    gsc.input_data();
+    gsc.display_data();
+    
+    ptc.input_data();
+    ptc.display_data();
+    
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Enter arts data:
+Enter Roll Number: 10
+Enter Name: Arhan
+Enter prin subject :History
+Enter subsidary subject :English
+Roll Number: 10
+Name: Arhan
+prin subject:History
+subsidary subject:English
+
+Enter medical data :
+Enter Roll Number: 11
+Enter Name: Sahil
+Enter prin subject:Anatomy
+Enter subsidary subject:Bio
+Roll Number: 11
+Name: Sahil
+prin subject:Anatomy
+subsidary subject:Bio</div>
+    </div>
+
+    <!-- P37 (Hybrid) -->
+    <div class="program-container">
+        <div class="aim">37. Demonstrate Hybrid Inheritance (Student Result from Test and Sports)</div>
+        <p><strong>Aim:</strong> Write a C++ program to demonstrate hybrid inheritance (Student Result from Test and
+            Sports).</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+class student
+{
+    protected:
+        int rollno;
+        char name[25];
+    public:
+        void input()
+        {
+            cout&lt;&lt;endl&lt;&lt;"Enter Roll No.: "; cin&gt;&gt;rollno;
+            cin.ignore(80,'\n');
+            cout&lt;&lt;endl&lt;&lt;"Enter Name: "; cin.getline(name,25,'\n');
+        }
+        void display()
+        {
+            cout&lt;&lt;endl&lt;&lt;" Roll No.: "&lt;&lt;rollno;
+            cout&lt;&lt;endl&lt;&lt;" Name: "&lt;&lt;name;
+        }
+};
+
+class test: public student
+{
+    protected:
+        int sub1, sub2;
+    public:
+        void input()
+        {
+            student::input();
+            cout&lt;&lt;endl&lt;&lt;"Enter Principal Subject's Mark: "; cin&gt;&gt;sub1;
+            cout&lt;&lt;endl&lt;&lt;"Enter Subsidary Subject's Mark: "; cin&gt;&gt;sub2;
+        }
+        void display()
+        {
+            student::display();
+            cout&lt;&lt;endl&lt;&lt;" Principal Subject's: "&lt;&lt;sub1;
+            cout&lt;&lt;endl&lt;&lt;" Subsidary Subject's : "&lt;&lt;sub2;
+        }
+};
+
+class sports
+{
+    protected:
+        int sub3;
+    public:
+        void input()
+        {
+            cout&lt;&lt;endl&lt;&lt;"Enter Sports Subject's Mark: "; cin&gt;&gt;sub3;
+        }
+        void display()
+        {
+            cout&lt;&lt;endl&lt;&lt;" Sports Subject's Mark: "&lt;&lt;sub3;
+        }
+};
+
+class result:public test, public sports
+{
+    private:
+        int total;
+    public:
+        void displayresult()
+        {
+            test::input();
+            sports::input();
+            total = sub1+sub2+sub3;
+            
+            test::display();
+            sports::display();
+            cout&lt;&lt;endl&lt;&lt;"Total Marks: "&lt;&lt;total;
+        }
+};
+
+void main()
+{
+    clrscr();
+    result fy;
+    fy.displayresult();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Enter Roll No.: 101
+Enter Name: Arhan
+Enter Principal Subject's Mark: 70
+Enter Subsidary Subject's Mark: 80
+Enter Sports Subject's Mark: 90
+Roll No.: 101
+Name: Arhan
+Principal Subject's: 70
+Subsidary Subject's : 80
+Sports Subject's Mark: 90
+Total Marks: 240</div>
+    </div>
+
+    <!-- P38 (Diamond) -->
+    <div class="program-container">
+        <div class="aim">38. Solve Diamond Problem using Virtual Base Class</div>
+        <p><strong>Aim:</strong> Write a C++ program to solve the diamond problem in hybrid inheritance using virtual
+            base class.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+class Person {
+    public:
+        virtual void role() {
+            cout &lt;&lt; "Person\n";
+        }
+};
+
+class Student : virtual public Person {
+    public:
+        void role() {
+            cout &lt;&lt; "Student\n";
+        }
+};
+
+class Employee : virtual public Person {
+    public:
+        void role() {
+            cout &lt;&lt; "Employee\n";
+        }
+};
+
+class Intern : public Student, public Employee {
+    public:
+        void role() {
+            cout &lt;&lt; "Student + Employee (Intern) \n";
+        }
+};
+
+void main() {
+    clrscr();
+    Person *p;
+    Intern i;
+    p = &i;
+    p-&gt;role();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Student + Employee (Intern) </div>
+    </div>
+
+    <!-- P39 (Constructor Order) -->
+    <div class="program-container">
+        <div class="aim">39. Demonstrate Execution Order of Constructors in Inheritance</div>
+        <p><strong>Aim:</strong> Write a C++ program to demonstrate the execution order of constructors in inheritance.
+        </p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+class Base {
+    public:
+        Base() {
+            cout &lt;&lt; "Base Constructor\n";
+        }
+        void show() {
+            cout &lt;&lt; "Base Show\n";
+        }
+};
+
+class Derived : public Base {
+    public:
+        Derived() {
+            cout &lt;&lt; "Derived Constructor\n";
+        }
+        void show() {
+            cout &lt;&lt; "Derived Show\n";
+        }
+};
+
+void main() {
+    clrscr();
+    // Creating derived object to see constructor order
+    cout &lt;&lt; "Creating Derived Object...\n";
+    Derived d;
+    
+    cout &lt;&lt; "\nCalling Show...\n";
+    d.show();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Creating Derived Object...
+Base Constructor
+Derived Constructor
+
+Calling Show...
+Derived Show</div>
+    </div>
+
+    <div style="page-break-after: always;"></div>
+    <h3>UNIT 3: POLYMORPHISM</h3>
+
+    <!-- P40 -->
+    <div class="program-container">
+        <div class="aim">40. Demonstrate Function Overloading (Different Data Types)</div>
+        <p><strong>Aim:</strong> Write a C++ program to demonstrate function overloading by changing data types of
+            arguments.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+class Calc {
+    public:
+    int add (int a, int b) {
+        return a + b;
+    }
+
+    float add (float a, float b) {
+        return a + b;
+    }
+};
+
+void main() {
+    clrscr();
+    Calc c;
+    cout &lt;&lt; "Integer Addition = " &lt;&lt; c.add(5, 10);
+    cout &lt;&lt; "\nFloat Addition = " &lt;&lt; c.add(2.5, 3.5);
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Integer Addition = 15
+Float Addition = 6</div>
+    </div>
+
+    <!-- P41 -->
+    <div class="program-container">
+        <div class="aim">41. Demonstrate Function Overloading (Different Number of Arguments)</div>
+        <p><strong>Aim:</strong> Write a C++ program to calculate Area of Square and Rectangle using Function
+            Overloading.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+class Area {
+    public:
+    int area (int s) {
+        return s * s;
+    }
+
+    int area (int l, int b) {
+        return l * b;
+    }
+};
+
+void main()
+{
+    clrscr();
+    Area a;
+    cout &lt;&lt; "Area of Square = " &lt;&lt; a.area (5);
+    cout &lt;&lt; "\nArea of Rectangle = " &lt;&lt; a.area (4, 6);
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Area of Square = 25
+Area of Rectangle = 24</div>
+    </div>
+
+    <!-- P42 -->
+    <div class="program-container">
+        <div class="aim">42. Overload Unary Increment Operator (++)</div>
+        <p><strong>Aim:</strong> Write a C++ program to overload Unary Increment operator (++) to increment a number.
+        </p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+class Number {
+    int x;
+    public:
+    Number() { x=0; }
+
+    void input() {
+        cout &lt;&lt; "Enter number: "; cin &gt;&gt; x;
+    }
+    void display() {
+        cout &lt;&lt; x;
+    }
+    void operator ++() {
+        x = x + 1;
+    }
+};
+
+void main() {
+    clrscr();
+    Number n;
+    n.input();
+    ++n;
+    cout &lt;&lt; "\nAfter Increment = ";
+    n.display();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Enter number: 10
+After Increment = 11</div>
+    </div>
+
+    <!-- P43 -->
+    <div class="program-container">
+        <div class="aim">43. Overload Binary Multiplication Operator (*)</div>
+        <p><strong>Aim:</strong> Write a C++ program to overload Binary Multiplication operator (*) to multiply two
+            objects.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+class Multiply {
+    int a;
+    public:
+    void input() {
+        cout &lt;&lt; "Enter value: "; cin &gt;&gt; a;
+    }
+
+    Multiply operator * (Multiply m2) {
+        Multiply m;
+        m.a = a * m2.a;
+        return m;
+    }
+
+    void display() {
+        cout &lt;&lt; a;
+    }
+};
+
+void main()
+{
+    clrscr();
+    Multiply m1, m2, m3;
+    m1.input();
+    m2.input();
+    m3 = m1 * m2;
+    cout &lt;&lt; "\nMultiplication = ";
+    m3.display();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Enter value: 5
+Enter value: 10
+Multiplication = 50</div>
+    </div>
+
+    <!-- P44 (NEW: Binary + Member) -->
+    <div class="program-container">
+        <div class="aim">44. Overload Binary Plus Operator (+) using Member Function</div>
+        <p><strong>Aim:</strong> Write a C++ program to overload binary plus operator (+) using member function.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+class Distance {
+    int meters;
+    public:
+    Distance(int m=0) { meters = m; }
+    
+    void show() { cout &lt;&lt; "Distance: " &lt;&lt; meters &lt;&lt; " meters"; }
+
+    // Operator Overloading using Member Function
+    Distance operator + (Distance d2) {
+        Distance temp;
+        temp.meters = meters + d2.meters;
+        return temp;
+    }
+};
+
+void main() {
+    clrscr();
+    Distance d1(100), d2(200);
+    Distance d3;
+    
+    d3 = d1 + d2; // Calls member function
+    
+    cout &lt;&lt; "\nFirst "; d1.show();
+    cout &lt;&lt; "\nSecond "; d2.show();
+    cout &lt;&lt; "\nTotal "; d3.show();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">First Distance: 100 meters
+Second Distance: 200 meters
+Total Distance: 300 meters</div>
+    </div>
+
+    <!-- P45 (Binary + Friend) -->
+    <div class="program-container">
+        <div class="aim">45. Overload Binary Plus Operator (+) using Friend Function</div>
+        <p><strong>Aim:</strong> Write a C++ program to overload Binary Plus operator (+) using Friend Function to add
+            distance.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+class Distance {
+    int meter;
+    public:
+    Distance(int m=0) { meter = m; }
+    friend Distance operator + (Distance d1, Distance d2);
+
+    void display() {
+        cout &lt;&lt; "Distance = " &lt;&lt; meter &lt;&lt; " meters\n";
+    }
+};
+
+Distance operator + (Distance d1, Distance d2) {
+    return Distance (d1.meter + d2.meter);
+}
+
+void main() {
+    clrscr();
+    Distance d1 (10), d2 (20), d3;
+    d3 = d1 + d2;
+    d3.display();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Distance = 30 meters</div>
+    </div>
+
+    <!-- P46 (Runtime Poly) -->
+    <div class="program-container">
+        <div class="aim">46. Demonstrate Runtime Polymorphism using Base Class Pointer</div>
+        <p><strong>Aim:</strong> Write a C++ program to demonstrate runtime polymorphism using base class pointer and
+            virtual function.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+class Animal {
+    public:
+    virtual void sound() {
+        cout &lt;&lt; "Animal makes sound";
+    }
+};
+
+class Dog : public Animal {
+    public:
+    void sound() {
+        cout &lt;&lt; "Dog barks";
+    }
+};
+
+void main() {
+    clrscr();
+    Animal *a;
+    Dog d;
+    a = &d;
+    a-&gt;sound();
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Dog barks</div>
+    </div>
+
+    <!-- P47 (Early vs Late) -->
+    <div class="program-container">
+        <div class="aim">47. Distinguish between Early Binding and Late Binding</div>
+        <p><strong>Aim:</strong> Write a C++ program to distinguish between Early Binding and Late Binding.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+class Base {
+    public:
+    void show1() {
+        cout &lt;&lt; "\nEarly Binding";
+    }
+    virtual void show2() {
+        cout &lt;&lt; "\nLate Binding";
+    }
+};
+
+class Derived : public Base {
+    public:
+    void show1() {
+        cout &lt;&lt; "\nDerived Early Binding";
+    }
+    void show2() {
+        cout &lt;&lt; "\nDerived Late Binding";
+    }
+};
+
+void main() {
+    clrscr();
+    Base *b;
+    Derived d;
+    b = &d;
+    
+    b-&gt;show1(); // Early binding (Compile time)
+    b-&gt;show2(); // Late binding (Runtime)
+    
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Early Binding
+Derived Late Binding</div>
+    </div>
+
+    <!-- P48 (Virtual Array) -->
+    <div class="program-container">
+        <div class="aim">48. Demonstrate Virtual Function with Array of Pointers</div>
+        <p><strong>Aim:</strong> Write a C++ program to demonstrate virtual function using array of base class pointers.
+        </p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+class Shape {
+    public:
+    virtual void area() {
+        cout &lt;&lt; "Area of Shape\n";
+    }
+};
+
+class Rectangle : public Shape {
+    public:
+    void area() {
+        cout &lt;&lt; "Area of Rectangle = l*b\n";
+    }
+};
+
+class Circle : public Shape {
+    public:
+    void area() {
+        cout &lt;&lt; "Area of Circle = pi*r*r\n";
+    }
+};
+
+void main() {
+    clrscr();
+    Shape *s[2];
+    Rectangle r;
+    Circle c;
+
+    s[0] = &r;
+    s[1] = &c;
+
+    s[0]-&gt;area();
+    s[1]-&gt;area();
+
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Area of Rectangle = l*b
+Area of Circle = pi*r*r</div>
+    </div>
+
+    <!-- P49 (Pure Virtual) -->
+    <div class="program-container">
+        <div class="aim">49. Demonstrate Abstract Class and Pure Virtual Function</div>
+        <p><strong>Aim:</strong> Write a C++ program to demonstrate Abstract Class and Pure Virtual Function using Shape
+            class.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+class Shape {
+    public:
+    // Pure virtual function
+    virtual void draw() = 0;
+};
+
+class Circle : public Shape {
+    public:
+    void draw() {
+        cout &lt;&lt; "Drawing Circle";
+    }
+};
+
+class Rectangle : public Shape {
+    public:
+    void draw() {
+        cout &lt;&lt; "\nDrawing Rectangle";
+    }
+};
+
+void main() {
+    clrscr();
+    Shape *s;
+    Circle c;
+    Rectangle r;
+
+    s = &c;
+    s-&gt;draw();
+
+    s = &r;
+    s-&gt;draw();
+
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Drawing Circle
+Drawing Rectangle</div>
+    </div>
+
+    <!-- P50 (Dynamic Binding) -->
+    <div class="program-container">
+        <div class="aim">50. Demonstrate Abstract Class and Dynamic Binding (Employee Salary)</div>
+        <p><strong>Aim:</strong> Write a C++ program to demonstrate Pure Virtual Function and Dynamic Binding using
+            Employee hierarchy.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+class Employee {
+    public:
+    virtual void salary() = 0;
+};
+
+class Manager : public Employee {
+    public:
+    void salary() {
+        cout &lt;&lt; "Manager Salary = 50000\n";
+    }
+};
+
+class Clerk : public Employee {
+    public:
+    void salary() {
+        cout &lt;&lt; "Clerk Salary = 20000\n";
+    }
+};
+
+void main() {
+    clrscr();
+    Employee *e;
+    
+    e = new Manager;
+    e-&gt;salary();
+    
+    e = new Clerk;
+    e-&gt;salary();
+    
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Manager Salary = 50000
+Clerk Salary = 20000</div>
+    </div>
+
+    <!-- P51 (Virtual Destructor) -->
+    <div class="program-container">
+        <div class="aim">51. Demonstrate Virtual Destructor for Memory Safety</div>
+        <p><strong>Aim:</strong> Write a C++ program to demonstrate Virtual Destructor for proper memory deallocation.
+        </p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+class Base {
+    public:
+    virtual ~Base() {
+        cout &lt;&lt; "Base Destructor";
+    }
+};
+
+class Derived : public Base {
+    public:
+    ~Derived() {
+        cout &lt;&lt; "\nDerived Destructor";
+    }
+};
+
+void main() {
+    clrscr();
+    Base *b = new Derived;
+    delete b;
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Derived Destructor
+Base Destructor</div>
+    </div>
+
+    <div style="page-break-after: always;"></div>
+    <h3>UNIT 4: TEMPLATES & FILE HANDLING</h3>
+
+    <!-- P52 -->
+    <div class="program-container">
+        <div class="aim">52. Find Sum of Values using Function Template</div>
+        <p><strong>Aim:</strong> Write a C++ program to find sum of two values (Integer, Float, Character) using
+            function template.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+template &lt;class t&gt;
+t sum_val(t ta, t tb)
+{
+    return (ta + tb);
+}
+
+void main()
+{
+    int i = 10, j = 20;
+    float x = 10.50, y = 20.50;
+    char a = 'M', b = 'N'; 
+    
+    clrscr(); 
+    
+    cout&lt;&lt;endl&lt;&lt;"sum(i,j): "&lt;&lt;sum_val(i,j); 
+    cout&lt;&lt;endl&lt;&lt;"sum(x,y): "&lt;&lt;sum_val(x,y);
+    cout&lt;&lt;endl&lt;&lt;"sum(a,b): "&lt;&lt;sum_val(a,b); 
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">sum(i,j): 30
+sum(x,y): 31
+sum(a,b): </div>
+    </div>
+
+    <!-- P53 -->
+    <div class="program-container">
+        <div class="aim">53. Swap Two Values using Function Template</div>
+        <p><strong>Aim:</strong> Write a C++ program to swap two values using function template.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt; 
+#include&lt;conio.h&gt;
+
+template &lt;class t&gt;
+void swap(t &ta, t &tb)
+{
+    t temp;
+    temp = ta;
+    ta = tb;
+    tb = temp;
+}
+
+void main()      
+{
+    int i = 10, j = 20;
+    float x = 10.50, y = 50.50;
+    char a = 'Y', b = 'N';
+    
+    clrscr();
+    
+    cout&lt;&lt;endl&lt;&lt;"Before Swap...";
+    cout&lt;&lt;endl&lt;&lt;"I = "&lt;&lt;i&lt;&lt;"  J = "&lt;&lt;j;
+    cout&lt;&lt;endl&lt;&lt;"X = "&lt;&lt;x&lt;&lt;"  Y = "&lt;&lt;y;
+    cout&lt;&lt;endl&lt;&lt;"A = "&lt;&lt;a&lt;&lt;"  B = "&lt;&lt;b;
+    
+    swap(i, j);
+    swap(x, y);
+    swap(a, b);
+    
+    cout&lt;&lt;endl&lt;&lt;endl&lt;&lt;"After Swap...";
+    cout&lt;&lt;endl&lt;&lt;"I = "&lt;&lt;i&lt;&lt;"  J = "&lt;&lt;j;
+    cout&lt;&lt;endl&lt;&lt;"X = "&lt;&lt;x&lt;&lt;"  Y = "&lt;&lt;y;
+    cout&lt;&lt;endl&lt;&lt;"A = "&lt;&lt;a&lt;&lt;"  B = "&lt;&lt;b;
+    
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Before Swap...
+I = 10 J = 20
+X = 10.5 Y = 50.5
+A = Y B = N
+
+After Swap...
+I = 20 J = 10
+X = 50.5 Y = 10.5
+A = N B = Y</div>
+    </div>
+
+    <!-- P54 -->
+    <div class="program-container">
+        <div class="aim">54. Find Absolute Value using Function Template</div>
+        <p><strong>Aim:</strong> Write a C++ program to find absolute value using function template.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+template &lt;class t&gt;
+t abs_val(t ta)
+{
+    return((ta < 0) ? -ta : ta);
+}
+
+void main()
+{
+    int i = -10;
+    float x = 10.50;
+    
+    clrscr();
+    
+    cout&lt;&lt;endl&lt;&lt;"Absolute value of i: "&lt;&lt;abs_val(i);
+    cout&lt;&lt;endl&lt;&lt;"Absolute value of x: "&lt;&lt;abs_val(x);
+    getch(); 
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Absolute value of i: 10
+Absolute value of x: 10.5</div>
+    </div>
+
+    <!-- P55 -->
+    <div class="program-container">
+        <div class="aim">55. Demonstrate Multiple Template Arguments</div>
+        <p><strong>Aim:</strong> Write a C++ program to demonstrate multiple template arguments.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+
+template &lt;class t1, class t2&gt;
+void display(t1 ta, t2 tb)
+{
+    cout&lt;&lt;endl&lt;&lt;ta&lt;&lt;"  "&lt;&lt;tb;
+}
+
+void main()
+{
+    int i=10, j=20;
+    float x=10.50, y=50.50;
+    char a='Y', b='N';
+    char *name="Jay", *nm="Chintan"; 
+    
+    clrscr();
+    
+    cout&lt;&lt;"Integer Display:";
+    display(i, j);
+    
+    cout&lt;&lt;endl&lt;&lt;endl&lt;&lt;"Float Display:";
+    display(x, y);
+    
+    cout&lt;&lt;endl&lt;&lt;endl&lt;&lt;"Character Display:";
+    display(a, b);
+    
+    cout&lt;&lt;endl&lt;&lt;endl&lt;&lt;"String Display:";
+    display(name, nm);
+    
+    getch();
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">Integer Display:
+10 20
+
+Float Display:
+10.5 50.5
+
+Character Display:
+Y N
+
+String Display:
+Jay Chintan</div>
+    </div>
+
+    <!-- P56 -->
+    <div class="program-container">
+        <div class="aim">56. Input and Display Array Elements using Template</div>
+        <p><strong>Aim:</strong> Write a C++ program to input and display array elements using class template/function
+            template logic.</p>
+        <strong>Code:</strong>
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+#include&lt;iomanip.h&gt;
+
+template &lt;class t&gt;
+void read_array(t a[], int n)
+{
+    for(int i=0; i&lt;n; i++)
+    {
+        cout&lt;&lt;"Enter a["&lt;&lt;i&lt;&lt;"]= ";
+        cin&gt;&gt;a[i];
+    }
+}
+
+template &lt;class t&gt;
+void write_array(t a[], int n)
+{
+    for(int i=0; i&lt;n; i++)
+    {
+        cout&lt;&lt;setw(6)&lt;&lt;setprecision(2)&lt;&lt;a[i];
+    }
+}
+
+void main()
+{
+    int n;
+    float a[20]; 
+    
+    clrscr();
+    
+    cout&lt;&lt;endl&lt;&lt;"ENTER THE NO. OF ARRAY ELEMENT: ";
+    cin&gt;&gt;n; 
+    
+    read_array(a, n);
+    
+    cout&lt;&lt;endl&lt;&lt;"Elements are: ";
+    write_array(a, n);
+    
+    getch(); 
+}</code></pre>
+        <div class="output-label">Console Output</div>
+        <div class="output-box">ENTER THE NO. OF ARRAY ELEMENT: 3
+Enter a[0]= 1.1
+Enter a[1]= 2.2
+Enter a[2]= 3.3
+
+Elements are: 1.1 2.2 3.3</div>
+    </div>
+
+    <!-- Program 57 (New) -->
+    <div class="program-container">
+        <div class="program-title"><span class="program-number">57.</span> Format Output (Marksheet) using I/O
+            Manipulators</div>
+        <div class="aim-box"><strong>Aim:</strong> Write a C++ program to format output (Marksheet) using I/O
+            manipulators (setw, setprecision, setfill).</div>
+
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+#include&lt;iomanip.h&gt;
+
+void main() {
+    clrscr();
+    
+    // Header with setfill
+    cout &lt;&lt; setfill('-') &lt;&lt; setw(40) &lt;&lt; "-" &lt;&lt; endl;
+    cout &lt;&lt; setfill(' ') &lt;&lt; setw(25) &lt;&lt; "STUDENT MARKSHEET" &lt;&lt; endl;
+    cout &lt;&lt; setfill('-') &lt;&lt; setw(40) &lt;&lt; "-" &lt;&lt; endl;
+    
+    // Column Headers using setw and left align
+    cout &lt;&lt; setfill(' ');
+    cout &lt;&lt; left &lt;&lt; setw(15) &lt;&lt; "Subject" 
+         &lt;&lt; right &lt;&lt; setw(10) &lt;&lt; "Marks" 
+         &lt;&lt; setw(15) &lt;&lt; "Percentage" &lt;&lt; endl;
+         
+    cout &lt;&lt; setfill('-') &lt;&lt; setw(40) &lt;&lt; "-" &lt;&lt; endl;
+    
+    // Data Rows with setprecision and fixed
+    cout &lt;&lt; setfill(' ');
+    cout &lt;&lt; left &lt;&lt; setw(15) &lt;&lt; "Maths" 
+         &lt;&lt; right &lt;&lt; setw(10) &lt;&lt; 85 
+         &lt;&lt; setw(15) &lt;&lt; fixed &lt;&lt; setprecision(2) &lt;&lt; 85.00 &lt;&lt; endl;
+         
+    cout &lt;&lt; left &lt;&lt; setw(15) &lt;&lt; "Science" 
+         &lt;&lt; right &lt;&lt; setw(10) &lt;&lt; 78 
+         &lt;&lt; setw(15) &lt;&lt; fixed &lt;&lt; setprecision(2) &lt;&lt; 78.00 &lt;&lt; endl;
+         
+    cout &lt;&lt; left &lt;&lt; setw(15) &lt;&lt; "English" 
+         &lt;&lt; right &lt;&lt; setw(10) &lt;&lt; 92 
+         &lt;&lt; setw(15) &lt;&lt; fixed &lt;&lt; setprecision(2) &lt;&lt; 92.00 &lt;&lt; endl;
+         
+    cout &lt;&lt; setfill('-') &lt;&lt; setw(40) &lt;&lt; "-" &lt;&lt; endl;
+    getch();
+}</code></pre>
+
+        <span class="output-label">Console Output</span>
+        <div class="output-box">----------------------------------------
+STUDENT MARKSHEET
+----------------------------------------
+Subject Marks Percentage
+----------------------------------------
+Maths 85 85.00
+Science 78 78.00
+English 92 92.00
+----------------------------------------</div>
+    </div>
+
+    <!-- Program 58 (New) -->
+    <div class="program-container">
+        <div class="program-title"><span class="program-number">58.</span> Text I/O using get(), put() and getline()
+        </div>
+        <div class="aim-box"><strong>Aim:</strong> Write a C++ program to read and write text using get(), put() and
+            getline() functions.</div>
+
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+#include&lt;string.h&gt;
+
+void main() {
+    clrscr();
+    char ch;
+    char name[50];
+    
+    // Using getline to read a full line with spaces
+    cout &lt;&lt; "Enter your full name: ";
+    cin.getline(name, 50);
+    
+    cout &lt;&lt; "\nUsing cout to display name: " &lt;&lt; name &lt;&lt; endl;
+    
+    // Using get() to read single character including space/newline
+    cout &lt;&lt; "\nEnter a character: ";
+    cin.get(ch);
+    
+    cout &lt;&lt; "Character using put(): ";
+    cout.put(ch);
+    cout &lt;&lt; endl;
+    
+    getch();
+}</code></pre>
+
+        <span class="output-label">Console Output</span>
+        <div class="output-box">Enter your full name: Mohammed Arhan
+
+Using cout to display name: Mohammed Arhan
+
+Enter a character: A
+Character using put(): A</div>
+    </div>
+
+    <!-- Program 59 (New) -->
+    <div class="program-container">
+        <div class="program-title"><span class="program-number">59.</span> Basic File Operations (Read/Write)</div>
+        <div class="aim-box"><strong>Aim:</strong> Write a C++ program to demonstrate file operations (reading and
+            writing) using ifstream and ofstream.</div>
+
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+#include&lt;fstream.h&gt;
+
+void main() {
+    clrscr();
+    
+    // Writing to a file
+    ofstream outFile("sample.txt");
+    if(!outFile) {
+        cout &lt;&lt; "Error creating file!";
+        return;
+    }
+    
+    outFile &lt;&lt; "Hello World!" &lt;&lt; endl;
+    outFile &lt;&lt; "This is file handling in C++." &lt;&lt; endl;
+    outFile.close();
+    cout &lt;&lt; "Data written to file successfully." &lt;&lt; endl;
+    
+    // Reading from a file
+    ifstream inFile("sample.txt");
+    if(!inFile) {
+        cout &lt;&lt; "Error opening file!";
+        return;
+    }
+    
+    char line[80];
+    cout &lt;&lt; "\nReading from file contents:\n";
+    cout &lt;&lt; "---------------------------\n";
+    while(inFile) {
+        inFile.getline(line, 80);
+        cout &lt;&lt; line &lt;&lt; endl;
+    }
+    inFile.close();
+    
+    getch();
+}</code></pre>
+
+        <span class="output-label">Console Output</span>
+        <div class="output-box">Data written to file successfully.
+
+Reading from file contents:
+---------------------------
+Hello World!
+This is file handling in C++.</div>
+    </div>
+
+    <!-- Program 60 (New) -->
+    <div class="program-container">
+        <div class="program-title"><span class="program-number">60.</span> Store/Retrieve Object using File Handling
+        </div>
+        <div class="aim-box"><strong>Aim:</strong> Write a C++ program to store and retrieve student object information
+            using file handling.</div>
+
+        <pre><code class="language-cpp">#include&lt;iostream.h&gt;
+#include&lt;conio.h&gt;
+#include&lt;fstream.h&gt;
+
+class Student {
+    int rno;
+    char name[20];
+    public:
+    void getdata() {
+        cout &lt;&lt; "\nEnter Roll No: "; cin &gt;&gt; rno;
+        cout &lt;&lt; "Enter Name: "; cin &gt;&gt; name;
+    }
+    void putdata() {
+        cout &lt;&lt; "\nRoll No: " &lt;&lt; rno &lt;&lt; "\tName: " &lt;&lt; name;
+    }
+};
+
+void main() {
+    clrscr();
+    Student s;
+    fstream file;
+    
+    // Writing Object
+    file.open("student.dat", ios::out | ios::binary);
+    cout &lt;&lt; "--- Enter Student Details ---";
+    s.getdata();
+    file.write((char*)&s, sizeof(s));
+    file.close();
+    
+    // Reading Object
+    cout &lt;&lt; "\n--- Reading from File ---";
+    file.open("student.dat", ios::in | ios::binary);
+    file.read((char*)&s, sizeof(s));
+    s.putdata();
+    file.close();
+    
+    getch();
+}</code></pre>
+
+        <span class="output-label">Console Output</span>
+        <div class="output-box">--- Enter Student Details ---
+Enter Roll No: 101
+Enter Name: Arhan
+
+--- Reading from File ---
+Roll No: 101 Name: Arhan</div>
+    </div>
+    
+    <script>
+        // Back to top button
+        let mybutton = document.getElementById("backToTop");
+        window.onscroll = function() {scrollFunction()};
+        function scrollFunction() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                mybutton.style.display = "block";
+            } else {
+                mybutton.style.display = "none";
+            }
+        }
+        function topFunction() {
+            document.body.scrollTop = 0;
+            document.documentElement.scrollTop = 0;
+        }
+    </script>
+</body>
+</html>
